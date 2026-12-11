@@ -84,7 +84,7 @@
     body.hide-ruby rt { display: none; }
   </style>
 </head>
-<body>
+<body class="hide-ruby">
   <header>
     <h1>Đỗ N4! - 聴解＆漢字 クリーン版</h1>
     <p>Dành cho người học tiếng Việt • Nghe hiểu (28 câu) & Chữ Hán (38 câu)</p>
@@ -97,7 +97,7 @@
     </div>
 
     <div class="toolbar">
-      <button id="ruby-btn" class="mini-btn on" onclick="toggleRuby()">ふりがな: あり (ON)</button>
+      <button id="ruby-btn" class="mini-btn" onclick="toggleRuby()">ふりがな: なし (OFF)</button>
       <button class="mini-btn" onclick="resetProgress()">きろくをリセット</button>
     </div>
 
@@ -555,8 +555,8 @@
         id: "K24", type: "kanji", tag: "N4かんじ・せいかつ",
         kanjiHtml: "つたえる",
         questionHtml: "「つたえる」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
-        choicesHtml: ["<ruby>伝わる<rt>つたえる</rt></ruby>", "<ruby>伝える<rt>つたえる</rt></ruby>", "<ruby>返える<rt>つたえる</rt></ruby>", "<ruby>迎える<rt>つたえる</rt></ruby>"],
-        plainChoices: ["伝わる", "伝える", "返える", "迎える"], answerIndex: 1,
+        choicesHtml: ["<ruby>届ける<rt>とどける</rt></ruby>", "<ruby>伝える<rt>つたえる</rt></ruby>", "<ruby>迎える<rt>むかえる</rt></ruby>", "<ruby>変える<rt>かえる</rt></ruby>"],
+        plainChoices: ["届ける", "伝える", "迎える", "変える"], answerIndex: 1,
         viExplain: "伝える nghĩa là 'truyền đạt, nhắn lại'."
       },
       {
@@ -571,8 +571,8 @@
         id: "K26", type: "kanji", tag: "N4かんじ・せいかつ",
         kanjiHtml: "まにあう",
         questionHtml: "「まにあう」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
-        choicesHtml: ["<ruby>間合う<rt>まにあう</rt></ruby>", "<ruby>間に合う<rt>まにあう</rt></ruby>", "<ruby>真合う<rt>まにあう</rt></ruby>", "<ruby>前合う<rt>まにあう</rt></ruby>"],
-        plainChoices: ["間合う", "間に合う", "真合う", "前合う"], answerIndex: 1,
+        choicesHtml: ["<ruby>時間合う<rt>じかんあう</rt></ruby>", "<ruby>間に合う<rt>まにあう</rt></ruby>", "<ruby>場所合う<rt>ばしょあう</rt></ruby>", "<ruby>日合う<rt>ひあう</rt></ruby>"],
+        plainChoices: ["時間合う", "間に合う", "場所合う", "日合う"], answerIndex: 1,
         viExplain: "間に合う nghĩa là 'kịp giờ'."
       },
       {
@@ -595,32 +595,32 @@
         id: "K29", type: "kanji", tag: "N4かんじ・よみかた",
         kanjiHtml: "<ruby>見つける<rt>みつける</rt></ruby>",
         questionHtml: "「<ruby>見つける<rt>みつける</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
-        choicesHtml: ["みつける", "みおくる", "みまもる", "みあわせる"],
-        plainChoices: ["みつける", "みおくる", "みまもる", "みあわせる"], answerIndex: 0,
+        choicesHtml: ["みつける", "さがす", "しらべる", "きづく"],
+        plainChoices: ["みつける", "さがす", "しらべる", "きづく"], answerIndex: 0,
         viExplain: "見つける đọc là みつける, nghĩa là 'tìm thấy, phát hiện'."
       },
       {
         id: "K30", type: "kanji", tag: "N4かんじ・せいかつ",
         kanjiHtml: "みおくる",
         questionHtml: "「みおくる」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
-        choicesHtml: ["<ruby>見送る<rt>みおくる</rt></ruby>", "<ruby>見返す<rt>みおくる</rt></ruby>", "<ruby>見込む<rt>みおくる</rt></ruby>", "<ruby>見出す<rt>みおくる</rt></ruby>"],
-        plainChoices: ["見送る", "見返す", "見込む", "見出す"], answerIndex: 0,
+        choicesHtml: ["<ruby>見送る<rt>みおくる</rt></ruby>", "<ruby>見返す<rt>みかえす</rt></ruby>", "<ruby>見込む<rt>みこむ</rt></ruby>", "<ruby>見渡す<rt>みわたす</rt></ruby>"],
+        plainChoices: ["見送る", "見返す", "見込む", "見渡す"], answerIndex: 0,
         viExplain: "見送る nghĩa là 'tiễn (ai đó)'."
       },
       {
         id: "K31", type: "kanji", tag: "N4かんじ・よみかた",
         kanjiHtml: "<ruby>払う<rt>はらう</rt></ruby>",
         questionHtml: "「<ruby>払う<rt>はらう</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
-        choicesHtml: ["はらう", "ひろげる", "ひろう", "ひく"],
-        plainChoices: ["はらう", "ひろげる", "ひろう", "ひく"], answerIndex: 0,
+        choicesHtml: ["はらう", "ひろう", "かう", "つかう"],
+        plainChoices: ["はらう", "ひろう", "かう", "つかう"], answerIndex: 0,
         viExplain: "払う đọc là はらう, nghĩa là 'thanh toán, trả tiền'."
       },
       {
         id: "K32", type: "kanji", tag: "N4かんじ・せいかつ",
         kanjiHtml: "ひろう",
         questionHtml: "「ひろう」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
-        choicesHtml: ["<ruby>拾う<rt>ひろう</rt></ruby>", "<ruby>広げる<rt>ひろう</rt></ruby>", "<ruby>引く<rt>ひろう</rt></ruby>", "<ruby>払う<rt>ひろう</rt></ruby>"],
-        plainChoices: ["拾う", "広げる", "引く", "払う"], answerIndex: 0,
+        choicesHtml: ["<ruby>拾う<rt>ひろう</rt></ruby>", "<ruby>払う<rt>はらう</rt></ruby>", "<ruby>買う<rt>かう</rt></ruby>", "<ruby>使う<rt>つかう</rt></ruby>"],
+        plainChoices: ["拾う", "払う", "買う", "使う"], answerIndex: 0,
         viExplain: "拾う nghĩa là 'nhặt lên'."
       },
       {
@@ -635,8 +635,8 @@
         id: "K34", type: "kanji", tag: "N4かんじ・せいかつ",
         kanjiHtml: "おこす",
         questionHtml: "「おこす」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
-        choicesHtml: ["<ruby>起こす<rt>おこす</rt></ruby>", "<ruby>押す<rt>おこす</rt></ruby>", "<ruby>下ろす<rt>おこす</rt></ruby>", "<ruby>落ちる<rt>おこす</rt></ruby>"],
-        plainChoices: ["起こす", "押す", "下ろす", "落ちる"], answerIndex: 0,
+        choicesHtml: ["<ruby>起こす<rt>おこす</rt></ruby>", "<ruby>押す<rt>おす</rt></ruby>", "<ruby>下ろす<rt>おろす</rt></ruby>", "<ruby>落とす<rt>おとす</rt></ruby>"],
+        plainChoices: ["起こす", "押す", "下ろす", "落とす"], answerIndex: 0,
         viExplain: "起こす nghĩa là 'đánh thức, dựng dậy'."
       },
       {
@@ -651,8 +651,8 @@
         id: "K36", type: "kanji", tag: "N4かんじ・せいかつ",
         kanjiHtml: "すすめる",
         questionHtml: "「すすめる」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
-        choicesHtml: ["<ruby>勧める<rt>すすめる</rt></ruby>", "<ruby>閉める<rt>すすめる</rt></ruby>", "<ruby>勤める<rt>すすめる</rt></ruby>", "<ruby>進める<rt>すすめる</rt></ruby>"],
-        plainChoices: ["勧める", "閉める", "勤める", "進める"], answerIndex: 3,
+        choicesHtml: ["<ruby>進める<rt>すすめる</rt></ruby>", "<ruby>止める<rt>とめる</rt></ruby>", "<ruby>決める<rt>きめる</rt></ruby>", "<ruby>始める<rt>はじめる</rt></ruby>"],
+        plainChoices: ["進める", "止める", "決める", "始める"], answerIndex: 0,
         viExplain: "進める nghĩa là 'tiến hành, đẩy mạnh'."
       },
       {
@@ -667,17 +667,17 @@
         id: "K38", type: "kanji", tag: "N4かんじ・せいかつ",
         kanjiHtml: "うまれる",
         questionHtml: "「うまれる」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
-        choicesHtml: ["<ruby>生まれる<rt>うまれる</rt></ruby>", "<ruby>生きれる<rt>うまれる</rt></ruby>", "<ruby>乾く<rt>うまれる</rt></ruby>", "<ruby>濡れる<rt>うまれる</rt></ruby>"],
+        choicesHtml: ["<ruby>生まれる<rt>うまれる</rt></ruby>", "<ruby>生きれる<rt>いきれる</rt></ruby>", "<ruby>乾く<rt>かわく</rt></ruby>", "<ruby>濡れる<rt>ぬれる</rt></ruby>"],
         plainChoices: ["生まれる", "生きれる", "乾く", "濡れる"], answerIndex: 0,
         viExplain: "生まれる nghĩa là 'sinh ra, ra đời'."
       }
     ];
 
-    const STORAGE_KEY = "do_n4_mvp_progress_v10";
+    const STORAGE_KEY = "do_n4_mvp_progress_v11";
     let state = loadState();
     let currentMode = "listening";
     let currentIndex = 0;
-    let rubyOn = true;
+    let rubyOn = false;
     let currentAudio = null;
 
     function loadState() {
