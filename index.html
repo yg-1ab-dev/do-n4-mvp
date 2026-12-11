@@ -50,6 +50,7 @@
       display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 8px;
       border-radius: 999px; background: var(--primary-light); color: var(--primary); margin-bottom: 8px;
     }
+    .q-progress { float: right; font-size: 0.78rem; color: var(--muted); font-weight: 700; }
     .kanji-big { font-size: 2.3rem; font-weight: 800; text-align: center; margin: 10px 0; }
     .audio-row { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-bottom: 8px; }
     .audio-btn {
@@ -136,6 +137,30 @@
         viExplain: "Khi được hỏi có cái nào rẻ hơn không, nhân viên chỉ cái giá 1,000円 (千円). Đáp án đúng là 1,000円."
       },
       {
+        id: "L03",
+        type: "listening",
+        tag: "きく・そくおん「っ」／ばんごう",
+        speechText: "すみません、ざっしを ろっさつ ください。はい、ろっさつ ですね。ありがとうございます。",
+        scriptHtml: "すみません、<ruby>雑誌<rt>ざっし</rt></ruby>を<ruby>6冊<rt>ろっさつ</rt></ruby>ください。はい、<ruby>6冊<rt>ろっさつ</rt></ruby>ですね。ありがとうございます。",
+        questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は<ruby>雑誌<rt>ざっし</rt></ruby>をなんさつ かいますか？",
+        choicesHtml: ["1<ruby>冊<rt>さつ</rt></ruby>", "4<ruby>冊<rt>さつ</rt></ruby>", "6<ruby>冊<rt>さつ</rt></ruby>", "8<ruby>冊<rt>さつ</rt></ruby>"],
+        plainChoices: ["1冊", "4冊", "6冊", "8冊"],
+        answerIndex: 2,
+        viExplain: "Chú ý âm ngắt っ trong ろっさつ (6 cuốn tạp chí). Đáp án đúng là 6冊."
+      },
+      {
+        id: "L04",
+        type: "listening",
+        tag: "きく・がっこう／しゅくだい",
+        speechText: "せんせい、きょうの しゅくだいは いつまでに だしますか。あしたの あさまでに だしてください。",
+        scriptHtml: "<ruby>先生<rt>せんせい</rt></ruby>、<ruby>今日<rt>きょう</rt></ruby>の<ruby>宿題<rt>しゅくだい</rt></ruby>はいつまでに<ruby>出<rt>だ</rt></ruby>しますか。<ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>までに<ruby>出<rt>だ</rt></ruby>してください。",
+        questionHtml: "<ruby>宿題<rt>しゅくだい</rt></ruby>はいつまでに だしますか？",
+        choicesHtml: ["きょうの よる", "あしたの あさ", "あしたの ひる", "らいしゅうの げつようび"],
+        plainChoices: ["きょうの よる", "あしたの あさ", "あしたの ひる", "らいしゅうの げつようび"],
+        answerIndex: 1,
+        viExplain: "Giáo viên nói nộp trước sáng ngày mai (あしたの あさまでに). Đáp án đúng là あしたの あさ."
+      },
+      {
         id: "K01",
         type: "kanji",
         tag: "かんじ・よみかた",
@@ -156,10 +181,32 @@
         plainChoices: ["練集", "練習", "連修", "連集"],
         answerIndex: 1,
         viExplain: "練習 nghĩa là 'luyện tập'. Chú ý chữ 習 (tập) chứ không phải 集 (tập hợp)."
+      },
+      {
+        id: "K03",
+        type: "kanji",
+        tag: "かんじ・おんよみ／くんよみ",
+        kanjiHtml: "<ruby>休<rt>やす</rt></ruby>む",
+        questionHtml: "「<ruby>休<rt>やす</rt></ruby>む」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["やすむ", "たのむ", "すむ", "のむ"],
+        plainChoices: ["やすむ", "たのむ", "すむ", "のむ"],
+        answerIndex: 0,
+        viExplain: "休む (hưu) đọc là やすむ, nghĩa là 'nghỉ ngơi, nghỉ học/làm'."
+      },
+      {
+        id: "K04",
+        type: "kanji",
+        tag: "かんじ・せいかつ",
+        kanjiHtml: "びょういん",
+        questionHtml: "「びょういん」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>病員<rt>びょういん</rt></ruby>", "<ruby>病院<rt>びょういん</rt></ruby>", "<ruby>病院<rt>びょういん</rt></ruby>のまちがい", "<ruby>病医<rt>びょういん</rt></ruby>"],
+        plainChoices: ["病員", "病院", "病院のまちがい", "病医"],
+        answerIndex: 1,
+        viExplain: "病院 (bệnh viện) nghĩa là 'bệnh viện'. Chú ý chữ 院 (viện)."
       }
     ];
 
-    const STORAGE_KEY = "do_n4_mvp_progress_v4";
+    const STORAGE_KEY = "do_n4_mvp_progress_v5";
     let state = loadState();
     let currentMode = "listening";
     let currentIndex = 0;
@@ -270,7 +317,8 @@
         return;
       }
 
-      const q = pool[currentIndex % pool.length];
+      const idx = currentIndex % pool.length;
+      const q = pool[idx];
       let mediaHtml = "";
       if (q.type === "listening") {
         const escaped = q.speechText.replace(/'/g, "\\'");
@@ -286,13 +334,16 @@
         mediaHtml = `<div class="kanji-big">${q.kanjiHtml}</div>`;
       }
 
-      const choicesHtml = q.choicesHtml.map((c, idx) =>
-        `<button class="choice-btn" onclick="answerQuestion('${q.id}', ${idx}, ${q.answerIndex})">${idx + 1}. ${c}</button>`
+      const choicesHtml = q.choicesHtml.map((c, cIdx) =>
+        `<button class="choice-btn" onclick="answerQuestion('${q.id}', ${cIdx}, ${q.answerIndex})">${cIdx + 1}. ${c}</button>`
       ).join("");
 
       app.innerHTML = `
         <div class="card">
-          <span class="badge">${q.tag}</span>
+          <div>
+            <span class="badge">${q.tag}</span>
+            <span class="q-progress">${idx + 1} / ${pool.length}もん</span>
+          </div>
           ${mediaHtml}
           <p style="font-weight:700; margin:12px 0 6px;">${q.questionHtml}</p>
           <div class="choices">${choicesHtml}</div>
