@@ -1,116 +1,155 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đỗ N4! - 聴解＆漢字 品質改善版 (日/VI)</title>
+  <title>Đỗ N4! - Học tiếng Nhật N4 dễ hiểu</title>
   <style>
     :root {
-      --bg: #fff8fb;
+      --bg: #fff7fa;
       --card: #ffffff;
       --primary: #e91e63;
+      --primary-dark: #ad1457;
       --primary-light: #fce4ec;
       --text: #222222;
       --muted: #666666;
       --ok: #2e7d32;
       --ng: #c62828;
-      --border: #f0d6e0;
+      --border: #f2d5e0;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 44px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 48px; }
     header {
-      background: linear-gradient(135deg, #ff4081, #ad1457);
+      background: linear-gradient(135deg, #ff4081, var(--primary-dark));
       color: #fff; padding: 16px; position: sticky; top: 0; z-index: 10;
       box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
-    header h1 { margin: 0; font-size: 1.1rem; }
-    header p { margin: 4px 0 0; font-size: 0.8rem; opacity: 0.92; }
-    .container { max-width: 540px; margin: 14px auto; padding: 0 12px; }
-    .stats { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    header p { margin: 4px 0 0; font-size: 0.82rem; opacity: 0.94; }
+    .home-btn {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.5);
+      background: rgba(255,255,255,0.18); color: #fff; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .container { max-width: 560px; margin: 14px auto; padding: 0 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 3px 10px rgba(233,30,99,0.05);
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, #fff0f5, #ffe4ee);
+      border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .hero-greet { font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .hero-title { font-size: 1.25rem; font-weight: 800; margin: 0 0 6px; }
+    .hero-sub { font-size: 0.88rem; color: var(--muted); margin: 0 0 12px; }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: center;
+    }
+    .kpi-val { font-size: 1.1rem; font-weight: 800; color: var(--primary-dark); }
+    .kpi-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .section-label { font-size: 0.92rem; font-weight: 800; margin: 0 0 10px; }
+    .duration-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .dur-btn {
+      padding: 12px 8px; border-radius: 12px; border: 2px solid var(--border);
+      background: #fff; color: var(--text); cursor: pointer; text-align: center;
+    }
+    .dur-btn.active { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+    .dur-main { display: block; font-size: 1rem; font-weight: 800; }
+    .dur-sub { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .menu-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      text-align: left; cursor: pointer; transition: transform 0.08s ease, border-color 0.12s ease;
+    }
+    .menu-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .menu-icon { font-size: 1.3rem; display: block; margin-bottom: 6px; }
+    .menu-title { font-size: 0.98rem; font-weight: 800; color: var(--text); display: block; }
+    .menu-desc { font-size: 0.78rem; color: var(--muted); display: block; margin-top: 3px; }
+    .menu-tag {
+      display: inline-block; margin-top: 8px; font-size: 0.72rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; background: var(--primary-light); color: var(--primary-dark);
+    }
+    .cta-btn {
+      width: 100%; padding: 15px; border: none; border-radius: 14px;
+      background: linear-gradient(135deg, #ff4081, var(--primary)); color: #fff;
+      font-size: 1.02rem; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(233,30,99,0.25);
+    }
+    .cta-sub { display: block; font-size: 0.78rem; font-weight: 500; opacity: 0.95; margin-top: 2px; }
     .toolbar {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
       margin-bottom: 12px;
     }
     .mini-btn {
-      padding: 7px 11px; border-radius: 999px; border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border);
       background: #fff; color: var(--text); font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
-    .mini-btn.on { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .tab-btn {
-      padding: 10px 6px; border: 1px solid var(--border); background: var(--card);
-      border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
-    }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-    }
+    .mini-btn.on { background: var(--primary-light); color: var(--primary-dark); border-color: var(--primary); }
     .badge {
-      display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 8px;
-      border-radius: 999px; background: var(--primary-light); color: var(--primary); margin-bottom: 8px;
+      display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 4px 9px;
+      border-radius: 999px; background: var(--primary-light); color: var(--primary-dark);
     }
-    .q-progress { float: right; font-size: 0.78rem; color: var(--muted); font-weight: 700; }
-    .kanji-big { font-size: 2.2rem; font-weight: 800; text-align: center; margin: 10px 0; line-height: 1.35; }
+    .q-progress { float: right; font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+    .kanji-big { font-size: 2.3rem; font-weight: 800; text-align: center; margin: 12px 0; line-height: 1.4; }
     .context-box {
-      font-size: 1.05rem; font-weight: 700; text-align: center;
-      padding: 12px; margin: 10px 0; background: #fff5f8; border-radius: 10px; border: 1px dashed var(--border);
+      font-size: 1.06rem; font-weight: 700; text-align: center;
+      padding: 14px; margin: 12px 0; background: #fff5f8; border-radius: 12px; border: 1px dashed var(--border);
     }
-    .audio-row { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .audio-row { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin: 10px 0 8px; }
     .audio-btn {
-      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      width: 100%; padding: 13px; border: none; border-radius: 12px;
       background: #212121; color: #fff; font-weight: 700; font-size: 0.92rem; cursor: pointer;
     }
     .slow-btn {
-      width: 100%; padding: 12px 8px; border: 1px solid #212121; border-radius: 10px;
+      width: 100%; padding: 13px 8px; border: 1px solid #212121; border-radius: 12px;
       background: #fff; color: #212121; font-weight: 700; font-size: 0.85rem; cursor: pointer;
     }
-    .choices { display: grid; gap: 8px; margin-top: 10px; }
+    .choices { display: grid; gap: 9px; margin-top: 12px; }
     .choice-btn {
-      text-align: left; padding: 12px; border: 1px solid #ddd; background: #fff;
-      border-radius: 10px; font-size: 0.95rem; cursor: pointer; line-height: 1.45;
+      text-align: left; padding: 14px; border: 1.5px solid #e2d6dc; background: #fff;
+      border-radius: 12px; font-size: 0.98rem; font-weight: 600; cursor: pointer; line-height: 1.45;
     }
-    .choice-btn:hover { border-color: var(--primary); background: #fff5f8; }
+    .choice-btn:hover:not(:disabled) { border-color: var(--primary); background: #fff5f8; }
     .feedback {
-      margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 0.9rem; line-height: 1.5;
+      margin-top: 12px; padding: 14px; border-radius: 12px; font-size: 0.92rem; line-height: 1.55;
       display: none;
     }
-    .feedback.ok { display: block; background: #e8f5e9; border: 1px solid #a5d6a7; color: var(--ok); }
-    .feedback.ng { display: block; background: #ffebee; border: 1px solid #ef9a9a; color: var(--ng); }
-    .vi-box { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(0,0,0,0.15); color: #222; }
+    .feedback.ok { display: block; background: #e8f5e9; border: 1.5px solid #81c784; color: var(--ok); }
+    .feedback.ng { display: block; background: #ffebee; border: 1.5px solid #e57373; color: var(--ng); }
+    .vi-box { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(0,0,0,0.18); color: #222; }
     .next-btn {
-      margin-top: 12px; width: 100%; padding: 11px; border: none; border-radius: 10px;
-      background: var(--primary); color: #fff; font-weight: 700; cursor: pointer;
+      margin-top: 12px; width: 100%; padding: 13px; border: none; border-radius: 12px;
+      background: var(--primary); color: #fff; font-weight: 800; font-size: 0.95rem; cursor: pointer;
     }
-    .script-toggle { font-size: 0.8rem; color: var(--primary); background: none; border: none; cursor: pointer; text-decoration: underline; padding: 0; }
-    .script-text { display: none; margin-top: 8px; padding: 10px; background: #fafafa; border-radius: 8px; font-size: 0.9rem; line-height: 1.6; }
+    .script-toggle {
+      font-size: 0.82rem; color: var(--primary-dark); background: none; border: none;
+      cursor: pointer; text-decoration: underline; padding: 2px 0; font-weight: 700;
+    }
+    .script-text {
+      display: none; margin-top: 8px; padding: 11px; background: #fafafa;
+      border-radius: 10px; border: 1px solid #eee; font-size: 0.92rem; line-height: 1.65;
+    }
+    .summary-box { text-align: center; padding: 8px 0; }
+    .summary-score { font-size: 1.6rem; font-weight: 800; color: var(--primary-dark); margin: 8px 0; }
     rt { font-size: 0.65em; }
     body.hide-ruby rt { display: none; }
   </style>
 </head>
 <body class="hide-ruby">
   <header>
-    <h1>Đỗ N4! - 聴解＆漢字 品質改善版</h1>
-    <p>Dành cho người học tiếng Việt • Nghe hiểu (28 câu) & Chữ Hán (38 câu)</p>
+    <div class="header-top">
+      <h1>Đỗ N4! 🌸</h1>
+      <button class="home-btn" onclick="goHome()">🏠 Trang chủ</button>
+    </div>
+    <p>Luyện Nghe (28 câu) & Chữ Hán (38 câu) • Học nhẹ nhàng mỗi ngày</p>
   </header>
 
   <div class="container">
-    <div class="stats">
-      <span id="stat-score">せいかいりつ: 0/0</span>
-      <span id="stat-weak">にがてストック: 0もん</span>
-    </div>
-
     <div class="toolbar">
-      <button id="ruby-btn" class="mini-btn" onclick="toggleRuby()">ふりがな: なし (OFF)</button>
-      <button class="mini-btn" onclick="resetProgress()">きろくをリセット</button>
+      <button id="ruby-btn" class="mini-btn" onclick="toggleRuby()">Furigana: Tắt (OFF)</button>
+      <button class="mini-btn" onclick="resetProgress()">🔄 Đặt lại tiến độ</button>
     </div>
-
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchMode('listening')">① きく (Nghe)</button>
-      <button class="tab-btn" onclick="switchMode('kanji')">② かんじ (Hán)</button>
-      <button class="tab-btn" onclick="switchMode('weak')">③ にがてふくしゅう</button>
-    </div>
-
     <div id="app"></div>
   </div>
 
@@ -118,7 +157,7 @@
     const QUESTIONS = [
       // ===== 聴解 (L01 - L28) =====
       {
-        id: "L01", type: "listening", tag: "N4きく・じかんへんこう", audioFile: "audio/L01.mp3",
+        id: "L01", type: "listening", tag: "Nghe • Đổi giờ hẹn", audioFile: "audio/L01.mp3",
         speechText: "すみません。きょうの まちあわせは、さんじでした。でも、でんしゃが おくれていて。よじに かえても いいですか。",
         scriptHtml: "すみません。<ruby>今日<rt>きょう</rt></ruby>の<ruby>待<rt>ま</rt></ruby>ちあわせは、<ruby>三時<rt>さんじ</rt></ruby>でした。でも、<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>遅<rt>おく</rt></ruby>れていて。<ruby>四時<rt>よじ</rt></ruby>に<ruby>変<rt>か</rt></ruby>えてもいいですか。",
         questionHtml: "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>に<ruby>会<rt>あ</rt></ruby>いたいと<ruby>言<rt>い</rt></ruby>っていますか？",
@@ -127,7 +166,7 @@
         viExplain: "Ban đầu hẹn 3 giờ (三時), nhưng vì tàu trễ nên người nói xin đổi sang 4 giờ (四時). Đáp án là 4時."
       },
       {
-        id: "L02", type: "listening", tag: "N4きく・あとだしへんこう", audioFile: "audio/L02.mp3",
+        id: "L02", type: "listening", tag: "Nghe • Đổi ý cuối câu", audioFile: "audio/L02.mp3",
         speechText: "あしたの ひるごはん、カレーに しようかな。あ、でも きのうも カレーを たべたから、ラーメンに します。",
         scriptHtml: "<ruby>明日<rt>あした</rt></ruby>の<ruby>昼<rt>ひる</rt></ruby>ごはん、カレーにしようかな。あ、でも<ruby>昨日<rt>きのう</rt></ruby>もカレーを<ruby>食<rt>た</rt></ruby>べたから、ラーメンにします。",
         questionHtml: "この<ruby>人<rt>ひと</rt></ruby>はあしたの ひるごはんに なにを たべますか？",
@@ -136,7 +175,7 @@
         viExplain: "Đầu câu định ăn cà ri, nhưng cuối câu đổi ý thành ăn ramen (ラーメン) vì hôm qua vừa ăn cà ri."
       },
       {
-        id: "L03", type: "listening", tag: "N4きく・そくおん「っ」", audioFile: "audio/L03.mp3",
+        id: "L03", type: "listening", tag: "Nghe • Âm gấp đôi (っ)", audioFile: "audio/L03.mp3",
         speechText: "すみません、ざっしを ろっさつ ください。はい、ろっさつ ですね。ありがとうございます。",
         scriptHtml: "すみません、<ruby>雑誌<rt>ざっし</rt></ruby>を<ruby>6冊<rt>ろっさつ</rt></ruby>ください。はい、<ruby>6冊<rt>ろっさつ</rt></ruby>ですね。ありがとうございます。",
         questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は<ruby>雑誌<rt>ざっし</rt></ruby>をなんさつ かいますか？",
@@ -145,7 +184,7 @@
         viExplain: "Nghe kỹ âm gấp đôi (っ) trong ろっさつ (6 quyển tạp chí). Đáp án là 6冊."
       },
       {
-        id: "L04", type: "listening", tag: "N4きく・アドバイス「〜ほうがいい」", audioFile: "audio/L04.mp3",
+        id: "L04", type: "listening", tag: "Nghe • Lời khuyên 〜ほうがいい", audioFile: "audio/L04.mp3",
         speechText: "あたまが いたいです。きょうは プールに はいらない ほうが いいですよ。わかりました、やすみます。",
         scriptHtml: "<ruby>頭<rt>あたま</rt></ruby>がいたいです。<ruby>今日<rt>きょう</rt></ruby>はプールに<ruby>入<rt>はい</rt></ruby>らないほうがいいですよ。わかりました、<ruby>休<rt>やす</rt></ruby>みます。",
         questionHtml: "<ruby>話<rt>はな</rt></ruby>している<ruby>人<rt>ひと</rt></ruby>はきょう なにを しますか？",
@@ -154,7 +193,7 @@
         viExplain: "Vì bị đau đầu nên được khuyên không nên đi bơi (入らないほうがいい) và người nói đồng ý nghỉ ngơi (やすみます)."
       },
       {
-        id: "L05", type: "listening", tag: "N4きく・おねがい「〜てくれませんか」", audioFile: "audio/L05.mp3",
+        id: "L05", type: "listening", tag: "Nghe • Lời nhờ vả 〜てくれませんか", audioFile: "audio/L05.mp3",
         speechText: "すみません、このにもつが おもくて。ちょっと はこぶのを てつだって くれませんか。ええ、いいですよ。",
         scriptHtml: "すみません、この<ruby>荷物<rt>にもつ</rt></ruby>が<ruby>重<rt>おも</rt></ruby>くて。ちょっと<ruby>運<rt>はこ</rt></ruby>ぶのを<ruby>手伝<rt>てつだ</rt></ruby>ってくれませんか。ええ、いいですよ。",
         questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は どうして 話しかけて いますか？",
@@ -163,7 +202,7 @@
         viExplain: "Người nói nhờ giúp đỡ mang hành lý vì hành lý nặng ('運ぶのを手伝ってくれませんか')."
       },
       {
-        id: "L06", type: "listening", tag: "N4きく・りゆう", audioFile: "audio/L06.mp3",
+        id: "L06", type: "listening", tag: "Nghe • Lý do", audioFile: "audio/L06.mp3",
         speechText: "きのうは どうして かいしゃを やすみましたか。びょういんに いったからです。いまは もう だいじょうぶです。",
         scriptHtml: "<ruby>昨日<rt>きのう</rt></ruby>はどうして<ruby>会社<rt>かいしゃ</rt></ruby>を<ruby>休<rt>やす</rt></ruby>みましたか。<ruby>病院<rt>びょういん</rt></ruby>に<ruby>行<rt>い</rt></ruby>ったからです。いまはもうだいじょうぶです。",
         questionHtml: "きのう どうして かいしゃを やすみましたか？",
@@ -172,7 +211,7 @@
         viExplain: "Câu trả lời có '病院に行ったからです' (vì đã đi bệnh viện). Đáp án là びょういんに いったから."
       },
       {
-        id: "L07", type: "listening", tag: "N4きく・ばしょ／かいもの", audioFile: "audio/L07.mp3",
+        id: "L07", type: "listening", tag: "Nghe • Vị trí / Mua sắm", audioFile: "audio/L07.mp3",
         speechText: "すみません、パンは どこに ありますか。パンは むこうの みぎがわに ありますよ。ありがとうございます。",
         scriptHtml: "すみません、パンはどこにありますか。パンはむこうの<ruby>右側<rt>みぎがわ</rt></ruby>にありますよ。ありがとうございます。",
         questionHtml: "パンは どこに ありますか？",
@@ -181,7 +220,7 @@
         viExplain: "Bánh mì ở phía bên phải đằng kia ('むこうの右側'). Đáp án là みぎがわ."
       },
       {
-        id: "L08", type: "listening", tag: "N4きく・ねだん／こうにゅう", audioFile: "audio/L08.mp3",
+        id: "L08", type: "listening", tag: "Nghe • Giá tiền", audioFile: "audio/L08.mp3",
         speechText: "このTシャツは いくらですか。1500えんです。2まい かうと 2800えんに なります。じゃあ、2まい ください。",
         scriptHtml: "このTシャツはいくらですか。1,500<ruby>円<rt>えん</rt></ruby>です。2<ruby>枚<rt>まい</rt></ruby>かうと2,800<ruby>円<rt>えん</rt></ruby>になります。じゃあ、2<ruby>枚<rt>まい</rt></ruby>ください。",
         questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は ぜんぶで いくら はらいますか？",
@@ -190,7 +229,7 @@
         viExplain: "Mua 2 cái được giá ưu đãi 2,800円 và người mua chọn mua 2 cái. Đáp án là 2,800円."
       },
       {
-        id: "L09", type: "listening", tag: "N4きく・てんき／よてい", audioFile: "audio/L09.mp3",
+        id: "L09", type: "listening", tag: "Nghe • Thời tiết / Dự định", audioFile: "audio/L09.mp3",
         speechText: "あしたの ピクニック、あめが ふるかな。てんきよほうでは はれだって。よかったね！",
         scriptHtml: "<ruby>明日<rt>あした</rt></ruby>のピクニック、<ruby>雨<rt>あめ</rt></ruby>がふるかな。<ruby>天気予報<rt>てんきよほう</rt></ruby>では<ruby>晴<rt>は</rt></ruby>れだって。よかったね！",
         questionHtml: "あしたの てんきは どうなる と いっていますか？",
@@ -199,7 +238,7 @@
         viExplain: "Dự báo thời tiết nói ngày mai trời nắng ('晴れ'). Đáp án là はれ."
       },
       {
-        id: "L10", type: "listening", tag: "N4きく・きょうみ／しゅみ", audioFile: "audio/L10.mp3",
+        id: "L10", type: "listening", tag: "Nghe • Sở thích ngày nghỉ", audioFile: "audio/L10.mp3",
         speechText: "やすみの ひは なにを しますか。よく えいがを みに いきます。きょうも これから いきます。",
         scriptHtml: "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>はなにをしますか。よく<ruby>映画<rt>えいが</rt></ruby>をみにいきます。きょうもこれからいきます。",
         questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は やすみの ひに よく なにを しますか？",
@@ -208,7 +247,7 @@
         viExplain: "Người này thường đi xem phim ('映画を見に行きます') vào ngày nghỉ. Đáp án là えいがを みる."
       },
       {
-        id: "L11", type: "listening", tag: "N4きく・どうぐ／つかい方", audioFile: "audio/L11.mp3",
+        id: "L11", type: "listening", tag: "Nghe • Quy tắc / Cách dùng", audioFile: "audio/L11.mp3",
         speechText: "せんせい、じしょを つかっても いいですか。テストの ときは ダメですが、れんしゅうの ときは いいですよ。",
         scriptHtml: "<ruby>先生<rt>せんせい</rt></ruby>、<ruby>辞書<rt>じしょ</rt></ruby>をつかってもいいですか。テストのときはダメですが、<ruby>練習<rt>れんしゅう</rt></ruby>のときはいいですよ。",
         questionHtml: "いつ じしょを つかっても いいですか？",
@@ -217,7 +256,7 @@
         viExplain: "Giáo viên nói lúc luyện tập ('練習のとき') thì được dùng từ điển. Đáp án là れんしゅうの とき."
       },
       {
-        id: "L12", type: "listening", tag: "N4きく・しんごう／みちあんない", audioFile: "audio/L12.mp3",
+        id: "L12", type: "listening", tag: "Nghe • Chỉ đường", audioFile: "audio/L12.mp3",
         speechText: "えきまで どうやって いきますか。まっすぐ いって、コンビニの ところを ひだりに まがると ありますよ。",
         scriptHtml: "<ruby>駅<rt>えき</rt></ruby>までどうやっていきますか。まっすぐいって、コンビニのところを<ruby>左<rt>ひだり</rt></ruby>にまがるとありますよ。",
         questionHtml: "コンビニの ところで どう しますか？",
@@ -226,7 +265,7 @@
         viExplain: "Đi thẳng rồi rẽ trái ở chỗ cửa hàng tiện lợi ('コンビニのところを左に曲がる'). Đáp án là ひだりに まがる."
       },
       {
-        id: "L13", type: "listening", tag: "N4きく・しごと／じかん", audioFile: "audio/L13.mp3",
+        id: "L13", type: "listening", tag: "Nghe • Thời gian nghỉ", audioFile: "audio/L13.mp3",
         speechText: "アルバイトは なんじから なんじまで ですか。9じから 17じまでです。ひるやすみが 1じかん あります。",
         scriptHtml: "アルバイトは<ruby>何時<rt>なんじ</rt></ruby>から<ruby>何時<rt>なんじ</rt></ruby>までですか。9<ruby>時<rt>じ</rt></ruby>から17<ruby>時<rt>じ</rt></ruby>までです。<ruby>昼休<rt>ひるやす</rt></ruby>みが1<ruby>時間<rt>じかん</rt></ruby>あります。",
         questionHtml: "ひるやすみは なんじかん ありますか？",
@@ -235,7 +274,7 @@
         viExplain: "Nghỉ trưa 1 tiếng ('昼休みが1時間あります'). Đáp án là 1じかん."
       },
       {
-        id: "L14", type: "listening", tag: "N4きく・かんそう／きもち", audioFile: "audio/L14.mp3",
+        id: "L14", type: "listening", tag: "Nghe • Cảm nghĩ học tập", audioFile: "audio/L14.mp3",
         speechText: "にほんごの べんきょうは どうですか。かんじは むずかしいですが、会話は たのしいです。",
         scriptHtml: "<ruby>日本語<rt>にほんご</rt></ruby>のべんきょうはどうですか。<ruby>漢字<rt>かんじ</rt></ruby>はむずかしいですが、<ruby>会話<rt>かいわ</rt></ruby>はたのしいです。",
         questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は なにが たのしいと いっていますか？",
@@ -244,7 +283,7 @@
         viExplain: "Kanji khó nhưng hội thoại thì vui ('会話はたのしいです'). Đáp án là かいわ."
       },
       {
-        id: "L15", type: "listening", tag: "N4きく・あとだしへんこう・よてい", audioFile: "audio/L15.mp3",
+        id: "L15", type: "listening", tag: "Nghe • Đổi kế hoạch cuối tuần", audioFile: "audio/L15.mp3",
         speechText: "どようび、ともだちと うみに いく やくそくだったけど、あめになりそうだから やまに へんこうします。",
         scriptHtml: "<ruby>土曜日<rt>どようび</rt></ruby>、ともだちと<ruby>海<rt>うみ</rt></ruby>にいくやくそくだったけど、<ruby>雨<rt>あめ</rt></ruby>になりそうだから<ruby>山<rt>やま</rt></ruby>にへんこうします。",
         questionHtml: "どようび どこに いきますか？",
@@ -253,7 +292,7 @@
         viExplain: "Ban đầu hẹn đi biển nhưng vì có vẻ sẽ mưa nên đổi thành đi núi ('山に変更します'). Đáp án là やま."
       },
       {
-        id: "L16", type: "listening", tag: "N4きく・きょうみ・のりもの", audioFile: "audio/L16.mp3",
+        id: "L16", type: "listening", tag: "Nghe • So sánh phương tiện", audioFile: "audio/L16.mp3",
         speechText: "どうやって かいしゃに いきますか。バスと でんしゃを つかいます。でんしゃの ほうが はやいです。",
         scriptHtml: "どうやって<ruby>会社<rt>かいしゃ</rt></ruby>にいきますか。バスと<ruby>電車<rt>でんしゃ</rt></ruby>をつかいます。<ruby>電車<rt>でんしゃ</rt></ruby>のほうがはやいです。",
         questionHtml: "どちらの ほうが はやいと いっていますか？",
@@ -262,7 +301,7 @@
         viExplain: "Tàu điện nhanh hơn ('電車のほうがはやいです'). Đáp án là でんしゃ."
       },
       {
-        id: "L17", type: "listening", tag: "N4きく・かいもの・サイズ", audioFile: "audio/L17.mp3",
+        id: "L17", type: "listening", tag: "Nghe • Kích cỡ giày", audioFile: "audio/L17.mp3",
         speechText: "このくつ、ちょっと きついですね。もう ひとつ おおきい サイズを もってきて ください。",
         scriptHtml: "このくつ、ちょっときついですね。もうひとつおおきいサイズをもってきてください。",
         questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は どんな くつが ほしいですか？",
@@ -271,7 +310,7 @@
         viExplain: "Vì giày hơi chật nên muốn cỡ lớn hơn ('もうひとつおおきいサイズ'). Đáp án là おおきい くつ."
       },
       {
-        id: "L18", type: "listening", tag: "N4きく・おねがい・でんわ", audioFile: "audio/L18.mp3",
+        id: "L18", type: "listening", tag: "Nghe • Điện thoại", audioFile: "audio/L18.mp3",
         speechText: "もしもし、やまださんですか。すみません、いまは はなせないので、あとで こちらから かけなおします。",
         scriptHtml: "もしもし、やまださんですか。すみません、いまは<ruby>話<rt>はな</rt></ruby>せないので、あとでこちらからかけなおします。",
         questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は これから どう しますか？",
@@ -280,7 +319,7 @@
         viExplain: "Vì bây giờ chưa tiện nói chuyện nên sẽ gọi lại sau ('あとでこちらからかけなおします'). Đáp án là あとで かけなおす."
       },
       {
-        id: "L19", type: "listening", tag: "N4きく・アドバイス・けんこう", audioFile: "audio/L19.mp3",
+        id: "L19", type: "listening", tag: "Nghe • Lời khuyên buổi tối", audioFile: "audio/L19.mp3",
         speechText: "もう よるおそいですね。きょうは コーヒーを のまない ほうが いいですよ。そうですね、みずを のみます。",
         scriptHtml: "もう<ruby>夜遅<rt>よるおそ</rt></ruby>いですね。きょうはコーヒーをのまないほうがいいですよ。そうですね、みずをのみます。",
         questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は なにを のみますか？",
@@ -289,7 +328,7 @@
         viExplain: "Vì đã khuya nên được khuyên không uống cà phê và người nói chọn uống nước ('みずをのみます'). Đáp án là みず."
       },
       {
-        id: "L20", type: "listening", tag: "N4きく・じかん・でんしゃ", audioFile: "audio/L20.mp3",
+        id: "L20", type: "listening", tag: "Nghe • Thời gian tàu đến", audioFile: "audio/L20.mp3",
         speechText: "つぎの でんしゃは なんぷんごに きますか。あと 5ふんで きます。いま 5ふんだから、10ぷんに きます。",
         scriptHtml: "つぎのでんしゃは<ruby>何分後<rt>なんぷんご</rt></ruby>にきますか。あと5<ruby>分<rt>ふん</rt></ruby>できます。いま5<ruby>分<rt>ふん</rt></ruby>だから、10<ruby>分<rt>ふん</rt></ruby>にきます。",
         questionHtml: "つぎの でんしゃが くるまで あと なんぷんですか？",
@@ -298,7 +337,7 @@
         viExplain: "Tàu sẽ đến sau 5 phút nữa ('あと5分で来ます'). Đáp án là 5ぷん."
       },
       {
-        id: "L21", type: "listening", tag: "N4きく・りゆう・かえる", audioFile: "audio/L21.mp3",
+        id: "L21", type: "listening", tag: "Nghe • Lý do về sớm", audioFile: "audio/L21.mp3",
         speechText: "もう かえるのですか。はい、こどもが まって いるので、さきに かえります。",
         scriptHtml: "もうかえるのですか。はい、こどもがまっている<ruby>ので</ruby>、さきにかえります。",
         questionHtml: "どうして さきに かえりますか？",
@@ -307,7 +346,7 @@
         viExplain: "Về trước vì con đang đợi ('こどもがまっている'). Đáp án là こどもが まっているから."
       },
       {
-        id: "L22", type: "listening", tag: "N4きく・じょすうし・まい", audioFile: "audio/L22.mp3",
+        id: "L22", type: "listening", tag: "Nghe • Lượng từ 〜まい", audioFile: "audio/L22.mp3",
         speechText: "きっぷを ごまい ください。はい、ごまい ですね。1000えんです。",
         scriptHtml: "きっぷを5<ruby>枚<rt>まい</rt></ruby>ください。はい、5<ruby>枚<rt>まい</rt></ruby>ですね。1,000<ruby>円<rt>えん</rt></ruby>です。",
         questionHtml: "きっぷを なんまい かいますか？",
@@ -316,7 +355,7 @@
         viExplain: "Mua 5 vé ('5枚' / ごまい). Đáp án là 5枚."
       },
       {
-        id: "L23", type: "listening", tag: "N4きく・ばしょ・わすれもの", audioFile: "audio/L23.mp3",
+        id: "L23", type: "listening", tag: "Nghe • Đồ để quên", audioFile: "audio/L23.mp3",
         speechText: "かさを わすれました。さっき 図書館に ありましたよ。あ、ほんとうだ！ありがとう。",
         scriptHtml: "かさをわすれました。さっき<ruby>図書館<rt>としょかん</rt></ruby>にありましたよ。あ、ほんとうだ！ありがとう。",
         questionHtml: "かさは どこに ありましたか？",
@@ -325,7 +364,7 @@
         viExplain: "Ô để quên ở thư viện ('図書館'). Đáp án là としょかん."
       },
       {
-        id: "L24", type: "listening", tag: "N4きく・あとだし・かいもの", audioFile: "audio/L24.mp3",
+        id: "L24", type: "listening", tag: "Nghe • Đổi món mua", audioFile: "audio/L24.mp3",
         speechText: "りんごを 3こ かおうかな。あ、みかんも やすいから、みかんを 3こ にします。",
         scriptHtml: "りんごを3こかおうかな。あ、みかんもやすいから、みかんを3こにします。",
         questionHtml: "なにを かいますか？",
@@ -334,7 +373,7 @@
         viExplain: "Đổi ý mua quýt vì rẻ ('みかんを3こにします'). Đáp án là みかん."
       },
       {
-        id: "L25", type: "listening", tag: "N4きく・おねがい・まど", audioFile: "audio/L25.mp3",
+        id: "L25", type: "listening", tag: "Nghe • Xin phép mở cửa", audioFile: "audio/L25.mp3",
         speechText: "ちょっと あついですね。まどを あけても いいですか。ええ、どうぞ。",
         scriptHtml: "ちょっとあついですね。<ruby>窓<rt>まど</rt></ruby>をあけてもいいですか。ええ、どうぞ。",
         questionHtml: "なにを しますか？",
@@ -343,7 +382,7 @@
         viExplain: "Xin mở cửa sổ ('窓をあけてもいいですか'). Đáp án là まどを あける."
       },
       {
-        id: "L26", type: "listening", tag: "N4きく・じかん・かいぎ", audioFile: "audio/L26.mp3",
+        id: "L26", type: "listening", tag: "Nghe • Giờ đến họp", audioFile: "audio/L26.mp3",
         speechText: "かいぎは なんじから はじまりますか。10じはんです。15ふんまえに きて ください。",
         scriptHtml: "<ruby>会議<rt>かいぎ</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>からはじまりますか。10<ruby>時<rt>じ</rt></ruby>はんです。15<ruby>分前<rt>ふんまえ</rt></ruby>にきてください。",
         questionHtml: "なんじに きたら いいですか？",
@@ -352,7 +391,7 @@
         viExplain: "Họp lúc 10:30, đến trước 15 phút là 10:15 ('10じ15ふん'). Đáp án là 10じ 15ふん."
       },
       {
-        id: "L27", type: "listening", tag: "N4きく・りゆう・つかれる", audioFile: "audio/L27.mp3",
+        id: "L27", type: "listening", tag: "Nghe • Lý do mệt", audioFile: "audio/L27.mp3",
         speechText: "きょうは どうして つかれたのですか。たくさん あるいたからです。ぐっすり ねむれそう。",
         scriptHtml: "きょうはどうしてつかれたのですか。たくさんあるいたからです。ぐっすりねむれそう。",
         questionHtml: "どうして つかれたのですか？",
@@ -361,7 +400,7 @@
         viExplain: "Mệt vì đi bộ nhiều ('たくさんあるいたから'). Đáp án là たくさん あるいたから."
       },
       {
-        id: "L28", type: "listening", tag: "N4きく・きょうみ・りょうり", audioFile: "audio/L28.mp3",
+        id: "L28", type: "listening", tag: "Nghe • Món ăn yêu thích", audioFile: "audio/L28.mp3",
         speechText: "にほんりょうりで なにが すきですか。すしが いちばん すきです。てんぷらも すきです。",
         scriptHtml: "<ruby>日本料理<rt>にほんりょうり</rt></ruby>でなにがすきですか。すしがいちばんすきです。てんぷらもすきです。",
         questionHtml: "いちばん すきな りょうりは なんですか？",
@@ -372,7 +411,7 @@
 
       // ===== 漢字 (K01 - K38) =====
       {
-        id: "K01", type: "kanji", tag: "N4かんじ・よみかた",
+        id: "K01", type: "kanji", tag: "Kanji • Cách đọc",
         kanjiHtml: "<ruby>運転<rt>うんてん</rt></ruby>",
         questionHtml: "「<ruby>運転<rt>うんてん</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
         choicesHtml: ["うんてん", "うんどう", "うんぱん", "うんこう"],
@@ -380,7 +419,7 @@
         viExplain: "運転 đọc là うんてん, nghĩa là 'lái xe, vận hành'."
       },
       {
-        id: "K02", type: "kanji", tag: "N4かんじ・ひょうき",
+        id: "K02", type: "kanji", tag: "Kanji • Chọn chữ Hán",
         kanjiHtml: "れんしゅう",
         questionHtml: "「れんしゅう」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
         choicesHtml: ["<ruby>練習<rt>れんしゅう</rt></ruby>", "<ruby>連休<rt>れんきゅう</rt></ruby>", "<ruby>連絡<rt>れんらく</rt></ruby>", "<ruby>連中<rt>れんじゅう</rt></ruby>"],
@@ -388,7 +427,7 @@
         viExplain: "練習 nghĩa là 'luyện tập'. Các từ khác đều có thật: 連休 (kỳ nghỉ liên tiếp), 連絡 (liên lạc), 連中 (những người/bọn)."
       },
       {
-        id: "K03", type: "kanji", tag: "N4かんじ・よみかた",
+        id: "K03", type: "kanji", tag: "Kanji • Cách đọc",
         kanjiHtml: "<ruby>説明<rt>せつめい</rt></ruby>",
         questionHtml: "「<ruby>説明<rt>せつめい</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
         choicesHtml: ["せつめい", "せつび", "せつぞく", "せつやく"],
@@ -396,7 +435,7 @@
         viExplain: "説明 đọc là せつめい, nghĩa là 'giải thích, thuyết minh'."
       },
       {
-        id: "K04", type: "kanji", tag: "N4かんじ・ひょうき",
+        id: "K04", type: "kanji", tag: "Kanji • Chọn chữ Hán",
         kanjiHtml: "じゅんび",
         questionHtml: "「じゅんび」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
         choicesHtml: ["<ruby>準備<rt>じゅんび</rt></ruby>", "<ruby>用意<rt>ようい</rt></ruby>", "<ruby>支度<rt>したく</rt></ruby>", "<ruby>予定<rt>よてい</rt></ruby>"],
@@ -404,7 +443,7 @@
         viExplain: "準備 nghĩa là 'sự chuẩn bị'. Các từ khác: 用意 (chuẩn bị/sẵn sàng), 支度 (sửa soạn), 予定 (dự định)."
       },
       {
-        id: "K05", type: "kanji", tag: "N4かんじ・よみかた",
+        id: "K05", type: "kanji", tag: "Kanji • Cách đọc",
         kanjiHtml: "<ruby>親切<rt>しんせつ</rt></ruby>",
         questionHtml: "「<ruby>親切<rt>しんせつ</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
         choicesHtml: ["しんせつ", "しんぱい", "しんじつ", "しんこう"],
@@ -412,7 +451,7 @@
         viExplain: "親切 đọc là しんせつ, nghĩa là 'tốt bụng, tận tình, tử tế'."
       },
       {
-        id: "K06", type: "kanji", tag: "N4かんじ・ひょうき",
+        id: "K06", type: "kanji", tag: "Kanji • Chọn chữ Hán",
         kanjiHtml: "とくべつ",
         questionHtml: "「とくべつ」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
         choicesHtml: ["<ruby>特別<rt>とくべつ</rt></ruby>", "<ruby>特急<rt>とっきゅう</rt></ruby>", "<ruby>特定<rt>とくてい</rt></ruby>", "<ruby>特選<rt>とくせん</rt></ruby>"],
@@ -420,7 +459,7 @@
         viExplain: "特別 nghĩa là 'đặc biệt'. Các từ khác: 特急 (tốc hành), 特定 (đặc định), 特選 (tuyển chọn đặc biệt)."
       },
       {
-        id: "K07", type: "kanji", tag: "N4かんじ・よみかた",
+        id: "K07", type: "kanji", tag: "Kanji • Cách đọc",
         kanjiHtml: "<ruby>案内<rt>あんない</rt></ruby>",
         questionHtml: "「<ruby>案内<rt>あんない</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
         choicesHtml: ["あんない", "あんしん", "あんぜん", "あんてい"],
@@ -428,7 +467,7 @@
         viExplain: "案内 đọc là あんない, nghĩa là 'hướng dẫn, dẫn đường'."
       },
       {
-        id: "K08", type: "kanji", tag: "N4かんじ・ひょうき",
+        id: "K08", type: "kanji", tag: "Kanji • Chọn chữ Hán",
         kanjiHtml: "つごう",
         questionHtml: "「つごう」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
         choicesHtml: ["<ruby>都合<rt>つごう</rt></ruby>", "<ruby>都会<rt>とかい</rt></ruby>", "<ruby>都市<rt>とし</rt></ruby>", "<ruby>都道<rt>とどう</rt></ruby>"],
@@ -436,7 +475,7 @@
         viExplain: "都合 nghĩa là 'sự sắp xếp, thuận tiện / hoàn cảnh'. Các từ khác: 都会 (đô thị), 都市 (thành phố), 都道 (đường đô/tỉnh)."
       },
       {
-        id: "K09", type: "kanji", tag: "N4かんじ・よみかた",
+        id: "K09", type: "kanji", tag: "Kanji • Cách đọc",
         kanjiHtml: "<ruby>急ぐ<rt>いそぐ</rt></ruby>",
         questionHtml: "「<ruby>急ぐ<rt>いそぐ</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
         choicesHtml: ["いそぐ", "およぐ", "さわぐ", "つづく"],
@@ -444,7 +483,7 @@
         viExplain: "急ぐ đọc là いそぐ, nghĩa là 'vội vàng, gấp'."
       },
       {
-        id: "K10", type: "kanji", tag: "N4かんじ・ひょうき",
+        id: "K10", type: "kanji", tag: "Kanji • Chọn chữ Hán",
         kanjiHtml: "ひつよう",
         questionHtml: "「ひつよう」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
         choicesHtml: ["<ruby>必要<rt>ひつよう</rt></ruby>", "<ruby>必死<rt>ひっし</rt></ruby>", "<ruby>必然<rt>ひつぜん</rt></ruby>", "<ruby>必勝<rt>ひっしょう</rt></ruby>"],
@@ -452,7 +491,7 @@
         viExplain: "必要 nghĩa là 'cần thiết'. Các từ khác: 必死 (liều mạng), 必然 (tất nhiên), 必勝 (tất thắng)."
       },
       {
-        id: "K11", type: "kanji", tag: "N4かんじ・よみかた",
+        id: "K11", type: "kanji", tag: "Kanji • Cách đọc",
         kanjiHtml: "<ruby>相談<rt>そうだん</rt></ruby>",
         questionHtml: "「<ruby>相談<rt>そうだん</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
         choicesHtml: ["そうだん", "そうぞう", "そうじ", "そうさ"],
@@ -460,7 +499,7 @@
         viExplain: "相談 đọc là そうだん, nghĩa là 'bàn bạc, trao đổi, tư vấn'."
       },
       {
-        id: "K12", type: "kanji", tag: "N4かんじ・ひょうき",
+        id: "K12", type: "kanji", tag: "Kanji • Chọn chữ Hán",
         kanjiHtml: "よてい",
         questionHtml: "「よてい」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
         choicesHtml: ["<ruby>予定<rt>よてい</rt></ruby>", "<ruby>予算<rt>よさん</rt></ruby>", "<ruby>予約<rt>よやく</rt></ruby>", "<ruby>予想<rt>よそう</rt></ruby>"],
@@ -468,7 +507,7 @@
         viExplain: "予定 nghĩa là 'kế hoạch, dự định'. Các từ khác: 予算 (ngân sách), 予約 (đặt trước), 予想 (dự đoán)."
       },
       {
-        id: "K13", type: "kanji", tag: "N4かんじ・よみかた",
+        id: "K13", type: "kanji", tag: "Kanji • Cách đọc",
         kanjiHtml: "<ruby>約束<rt>やくそく</rt></ruby>",
         questionHtml: "「<ruby>約束<rt>やくそく</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
         choicesHtml: ["やくそく", "やくわり", "やくしょ", "やくざい"],
@@ -476,7 +515,7 @@
         viExplain: "約束 đọc là やくそく, nghĩa là 'lời hứa, cuộc hẹn'."
       },
       {
-        id: "K14", type: "kanji", tag: "N4かんじ・ひょうき",
+        id: "K14", type: "kanji", tag: "Kanji • Chọn chữ Hán",
         kanjiHtml: "ちゅうい",
         questionHtml: "「ちゅうい」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
         choicesHtml: ["<ruby>注意<rt>ちゅうい</rt></ruby>", "<ruby>中央<rt>ちゅうおう</rt></ruby>", "<ruby>中止<rt>ちゅうし</rt></ruby>", "<ruby>注文<rt>ちゅうもん</rt></ruby>"],
@@ -484,7 +523,7 @@
         viExplain: "注意 nghĩa là 'chú ý, cẩn thận'. Các từ khác: 中央 (trung tâm), 中止 (hủy bỏ/ngừng), 注文 (đặt món/đặt hàng)."
       },
       {
-        id: "K15", type: "kanji", tag: "N4かんじ・よみかた",
+        id: "K15", type: "kanji", tag: "Kanji • Cách đọc",
         kanjiHtml: "<ruby>届ける<rt>とどける</rt></ruby>",
         questionHtml: "「<ruby>届ける<rt>とどける</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
         choicesHtml: ["とどける", "はこぶ", "おくる", "あつめる"],
@@ -492,7 +531,7 @@
         viExplain: "届ける đọc là とどける, nghĩa là 'giao tới, nộp, báo cáo'."
       },
       {
-        id: "K16", type: "kanji", tag: "N4かんじ・ひょうき",
+        id: "K16", type: "kanji", tag: "Kanji • Chọn chữ Hán",
         kanjiHtml: "しょうかい",
         questionHtml: "「しょうかい」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
         choicesHtml: ["<ruby>紹介<rt>しょうかい</rt></ruby>", "<ruby>商店<rt>しょうてん</rt></ruby>", "<ruby>将来<rt>しょうらい</rt></ruby>", "<ruby>小学校<rt>しょうがっこう</rt></ruby>"],
@@ -500,7 +539,7 @@
         viExplain: "紹介 nghĩa là 'giới thiệu'. Các từ khác: 商店 (cửa hàng), 将来 (tương lai), 小学校 (trường tiểu học)."
       },
       {
-        id: "K17", type: "kanji", tag: "N4かんじ・よみかた",
+        id: "K17", type: "kanji", tag: "Kanji • Cách đọc",
         kanjiHtml: "<ruby>調べる<rt>しらべる</rt></ruby>",
         questionHtml: "「<ruby>調べる<rt>しらべる</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
         choicesHtml: ["しらべる", "くらべる", "ならべる", "えらぶ"],
@@ -508,7 +547,7 @@
         viExplain: "調べる đọc là しらべる, nghĩa là 'tra cứu, điều tra, kiểm tra'."
       },
       {
-        id: "K18", type: "kanji", tag: "N4かんじ・ひょうき",
+        id: "K18", type: "kanji", tag: "Kanji • Chọn chữ Hán",
         kanjiHtml: "りょうり",
         questionHtml: "「りょうり」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
         choicesHtml: ["<ruby>料理<rt>りょうり</rt></ruby>", "<ruby>料金<rt>りょうきん</rt></ruby>", "<ruby>理由<rt>りゆう</rt></ruby>", "<ruby>利用<rt>りよう</rt></ruby>"],
@@ -516,7 +555,7 @@
         viExplain: "料理 nghĩa là 'món ăn, nấu ăn'. Các từ khác: 料金 (cước phí), 理由 (lý do), 利用 (sử dụng)."
       },
       {
-        id: "K19", type: "kanji", tag: "N4かんじ・よみかた",
+        id: "K19", type: "kanji", tag: "Kanji • Cách đọc",
         kanjiHtml: "<ruby>選ぶ<rt>えらぶ</rt></ruby>",
         questionHtml: "「<ruby>選ぶ<rt>えらぶ</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
         choicesHtml: ["えらぶ", "はこぶ", "あそぶ", "ならぶ"],
@@ -524,7 +563,480 @@
         viExplain: "選ぶ đọc là えらぶ, nghĩa là 'chọn, lựa chọn'."
       },
       {
-        id: "K20", type: "kanji", tag: "N4かんじ・ひょうき",
+        id: "K20", type: "kanji", tag: "Kanji • Chọn chữ Hán",
         kanjiHtml: "あんしん",
         questionHtml: "「あんしん」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
-        choicesHtml: ["<ruby>安心<rt>あんしん</rt></ruby>", "<ruby>安全<rt>あんぜん</rt></ruby>", "<ruby>安定<rt>あんてい</rt></ruby
+        choicesHtml: ["<ruby>安心<rt>あんしん</rt></ruby>", "<ruby>安全<rt>あんぜん</rt></ruby>", "<ruby>安定<rt>あんてい</rt></ruby>", "<ruby>心配<rt>しんぱい</rt></ruby>"],
+        plainChoices: ["安心", "安全", "安定", "心配"], answerIndex: 0,
+        viExplain: "安心 nghĩa là 'yên tâm, an tâm'. Các từ khác: 安全 (an toàn), 安定 (ổn định), 心配 (lo lắng)."
+      },
+      {
+        id: "K21", type: "kanji", tag: "Kanji • Cách đọc",
+        kanjiHtml: "<ruby>増える<rt>ふえる</rt></ruby>",
+        questionHtml: "「<ruby>増える<rt>ふえる</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["ふえる", "へる", "かえる", "こえる"],
+        plainChoices: ["ふえる", "へる", "かえる", "こえる"], answerIndex: 0,
+        viExplain: "増える đọc là ふえる, nghĩa là 'tăng lên'."
+      },
+      {
+        id: "K22", type: "kanji", tag: "Kanji • Chọn chữ Hán",
+        kanjiHtml: "へる",
+        questionHtml: "「へる」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>減る<rt>へる</rt></ruby>", "<ruby>増える<rt>ふえる</rt></ruby>", "<ruby>変わる<rt>かわる</rt></ruby>", "<ruby>終わる<rt>おわる</rt></ruby>"],
+        plainChoices: ["減る", "増える", "変わる", "終わる"], answerIndex: 0,
+        viExplain: "減る nghĩa là 'giảm xuống'. Các từ khác: 増える (tăng lên), 変わる (thay đổi), 終わる (kết thúc)."
+      },
+      {
+        id: "K23", type: "kanji", tag: "Kanji • Cách đọc",
+        kanjiHtml: "<ruby>変わる<rt>かわる</rt></ruby>",
+        questionHtml: "「<ruby>変わる<rt>かわる</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["かわる", "まわる", "さわぐ", "つたわる"],
+        plainChoices: ["かわる", "まわる", "さわぐ", "つたわる"], answerIndex: 0,
+        viExplain: "変わる đọc là かわる, nghĩa là 'thay đổi'."
+      },
+      {
+        id: "K24", type: "kanji", tag: "Kanji • Chọn chữ Hán",
+        kanjiHtml: "つたえる",
+        questionHtml: "「つたえる」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>伝える<rt>つたえる</rt></ruby>", "<ruby>届ける<rt>とどける</rt></ruby>", "<ruby>迎える<rt>むかえる</rt></ruby>", "<ruby>変える<rt>かえる</rt></ruby>"],
+        plainChoices: ["伝える", "届ける", "迎える", "変える"], answerIndex: 0,
+        viExplain: "伝える nghĩa là 'truyền đạt, nhắn lại'. Các từ khác: 届ける (giao tới), 迎える (đón), 変える (thay đổi)."
+      },
+      {
+        id: "K25", type: "kanji", tag: "Kanji • Cách đọc",
+        kanjiHtml: "<ruby>迎える<rt>むかえる</rt></ruby>",
+        questionHtml: "「<ruby>迎える<rt>むかえる</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["むかえる", "むすぶ", "むかう", "まねる"],
+        plainChoices: ["むかえる", "むすぶ", "むかう", "まねる"], answerIndex: 0,
+        viExplain: "迎える đọc là むかえる, nghĩa là 'đón, chào đón'."
+      },
+      {
+        id: "K26", type: "kanji", tag: "Kanji • Chọn chữ Hán",
+        kanjiHtml: "まにあう",
+        questionHtml: "「まにあう」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>間に合う<rt>まにあう</rt></ruby>", "<ruby>待ち合う<rt>まちあう</rt></ruby>", "<ruby>話し合う<rt>はなしあう</rt></ruby>", "<ruby>知り合う<rt>しりあう</rt></ruby>"],
+        plainChoices: ["間に合う", "待ち合う", "話し合う", "知り合う"], answerIndex: 0,
+        viExplain: "間に合う nghĩa là 'kịp giờ'. Các từ khác: 待ち合う (chờ nhau), 話し合う (thảo luận), 知り合う (làm quen)."
+      },
+      {
+        id: "K27", type: "kanji", tag: "Kanji • Cách đọc",
+        kanjiHtml: "<ruby>続ける<rt>つづける</rt></ruby>",
+        questionHtml: "「<ruby>続ける<rt>つづける</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["つづける", "かたづける", "みつける", "うける"],
+        plainChoices: ["つづける", "かたづける", "みつける", "うける"], answerIndex: 0,
+        viExplain: "続ける đọc là つづける, nghĩa là 'tiếp tục'."
+      },
+      {
+        id: "K28", type: "kanji", tag: "Kanji • Chọn chữ Hán",
+        kanjiHtml: "かたづける",
+        questionHtml: "「かたづける」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>片付ける<rt>かたづける</rt></ruby>", "<ruby>近づける<rt>ちかづける</rt></ruby>", "<ruby>受け付ける<rt>うけつける</rt></ruby>", "<ruby>見つける<rt>みつける</rt></ruby>"],
+        plainChoices: ["片付ける", "近づける", "受け付ける", "見つける"], answerIndex: 0,
+        viExplain: "片付ける nghĩa là 'dọn dẹp, sắp xếp'. Các từ khác: 近づける (đưa lại gần), 受け付ける (tiếp nhận), 見つける (tìm thấy)."
+      },
+      {
+        id: "K29", type: "kanji", tag: "Kanji • Cách đọc",
+        kanjiHtml: "<ruby>見つける<rt>みつける</rt></ruby>",
+        questionHtml: "「<ruby>見つける<rt>みつける</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["みつける", "さがす", "しらべる", "きづく"],
+        plainChoices: ["みつける", "さがす", "しらべる", "きづく"], answerIndex: 0,
+        viExplain: "見つける đọc là みつける, nghĩa là 'tìm thấy, phát hiện'."
+      },
+      {
+        id: "K30", type: "kanji", tag: "Kanji • Chọn chữ Hán",
+        kanjiHtml: "みおくる",
+        questionHtml: "「みおくる」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>見送る<rt>みおくる</rt></ruby>", "<ruby>見返す<rt>みかえす</rt></ruby>", "<ruby>見込む<rt>みこむ</rt></ruby>", "<ruby>見渡す<rt>みわたす</rt></ruby>"],
+        plainChoices: ["見送る", "見返す", "見込む", "見渡す"], answerIndex: 0,
+        viExplain: "見送る nghĩa là 'tiễn (ai đó)'. Các từ khác: 見返す (nhìn lại), 見込む (ước lượng/tin tưởng), 見渡す (nhìn bao quát)."
+      },
+      {
+        id: "K31", type: "kanji", tag: "Kanji • Cách đọc",
+        kanjiHtml: "<ruby>払う<rt>はらう</rt></ruby>",
+        questionHtml: "「<ruby>払う<rt>はらう</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["はらう", "ひろう", "かう", "つかう"],
+        plainChoices: ["はらう", "ひろう", "かう", "つかう"], answerIndex: 0,
+        viExplain: "払う đọc là はらう, nghĩa là 'thanh toán, trả tiền'."
+      },
+      {
+        id: "K32", type: "kanji", tag: "Kanji • Chọn chữ Hán",
+        kanjiHtml: "ひろう",
+        questionHtml: "「ひろう」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>拾う<rt>ひろう</rt></ruby>", "<ruby>払う<rt>はらう</rt></ruby>", "<ruby>買う<rt>かう</rt></ruby>", "<ruby>使う<rt>つかう</rt></ruby>"],
+        plainChoices: ["拾う", "払う", "買う", "使う"], answerIndex: 0,
+        viExplain: "拾う nghĩa là 'nhặt lên'. Các từ khác: 払う (trả tiền), 買う (mua), 使う (sử dụng)."
+      },
+      {
+        id: "K33", type: "kanji", tag: "Kanji • Cách đọc",
+        kanjiHtml: "<ruby>落とす<rt>おとす</rt></ruby>",
+        questionHtml: "「<ruby>落とす<rt>おとす</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["おとす", "おこす", "おろす", "おす"],
+        plainChoices: ["おとす", "おこす", "おろす", "おす"], answerIndex: 0,
+        viExplain: "落とす đọc là おとす, nghĩa là 'làm rơi, đánh rơi'."
+      },
+      {
+        id: "K34", type: "kanji", tag: "Kanji • Chọn chữ Hán",
+        kanjiHtml: "おこす",
+        questionHtml: "「おこす」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>起こす<rt>おこす</rt></ruby>", "<ruby>押す<rt>おす</rt></ruby>", "<ruby>下ろす<rt>おろす</rt></ruby>", "<ruby>落とす<rt>おとす</rt></ruby>"],
+        plainChoices: ["起こす", "押す", "下ろす", "落とす"], answerIndex: 0,
+        viExplain: "起こす nghĩa là 'đánh thức, dựng dậy'. Các từ khác: 押す (nhấn/đẩy), 下ろす (hạ xuống/rút tiền), 落とす (làm rơi)."
+      },
+      {
+        id: "K35", type: "kanji", tag: "Kanji • Cách đọc",
+        kanjiHtml: "<ruby>閉める<rt>しめる</rt></ruby>",
+        questionHtml: "「<ruby>閉める<rt>しめる</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["しめる", "しまる", "すすめる", "つとめる"],
+        plainChoices: ["しめる", "しまる", "すすめる", "つとめる"], answerIndex: 0,
+        viExplain: "閉める đọc là しめる, nghĩa là 'đóng (cửa)'."
+      },
+      {
+        id: "K36", type: "kanji", tag: "Kanji • Ngữ cảnh",
+        contextHtml: "<ruby>先生<rt>せんせい</rt></ruby>は、<ruby>学生<rt>がくせい</rt></ruby>に この<ruby>本<rt>ほん</rt></ruby>を（ ）ました。",
+        questionHtml: "（ ）に いれる かんじとして いちばん いいものは どれですか？",
+        choicesHtml: ["<ruby>勧め<rt>すすめ</rt></ruby>", "<ruby>進め<rt>すすめ</rt></ruby>", "<ruby>止め<rt>とめ</rt></ruby>", "<ruby>決め<rt>きめ</rt></ruby>"],
+        plainChoices: ["勧め", "進め", "止め", "決め"], answerIndex: 0,
+        viExplain: "Trong ngữ cảnh 'giáo viên gợi ý/giới thiệu cuốn sách cho học sinh', dùng 勧める (khuyên đọc/giới thiệu). 進める là 'tiến hành/đẩy mạnh'."
+      },
+      {
+        id: "K37", type: "kanji", tag: "Kanji • Cách đọc",
+        kanjiHtml: "<ruby>生きる<rt>いきる</rt></ruby>",
+        questionHtml: "「<ruby>生きる<rt>いきる</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["いきる", "うまれる", "かわく", "ぬれる"],
+        plainChoices: ["いきる", "うまれる", "かわく", "ぬれる"], answerIndex: 0,
+        viExplain: "生きる đọc là いきる, nghĩa là 'sống'."
+      },
+      {
+        id: "K38", type: "kanji", tag: "Kanji • Chọn chữ Hán",
+        kanjiHtml: "うまれる",
+        questionHtml: "「うまれる」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>生まれる<rt>うまれる</rt></ruby>", "<ruby>始まる<rt>はじまる</rt></ruby>", "<ruby>乾く<rt>かわく</rt></ruby>", "<ruby>濡れる<rt>ぬれる</rt></ruby>"],
+        plainChoices: ["生まれる", "始まる", "乾く", "濡れる"], answerIndex: 0,
+        viExplain: "生まれる nghĩa là 'sinh ra, ra đời'. Các từ khác: 始まる (bắt đầu), 乾く (khô), 濡れる (bị ướt)."
+      }
+    ];
+
+    const STORAGE_KEY = "do_n4_mvp_phase1_v1";
+    let state = loadState();
+    let view = "home"; // "home" | "quiz" | "summary"
+    let selectedMode = "mix"; // "mix" | "listening" | "kanji" | "weak"
+    let selectedCount = 10; // 5 | 10 | 20
+    let sessionQueue = [];
+    let sessionIndex = 0;
+    let sessionCorrect = 0;
+    let rubyOn = false;
+    let currentAudio = null;
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { total: 0, correct: 0, weakIds: [], sessions: 0 };
+      } catch {
+        return { total: 0, correct: 0, weakIds: [], sessions: 0 };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function resetProgress() {
+      if (!confirm("Xóa toàn bộ lịch sử làm bài và câu sai đã lưu?")) return;
+      state = { total: 0, correct: 0, weakIds: [], sessions: 0 };
+      saveState();
+      render();
+    }
+
+    function toggleRuby() {
+      rubyOn = !rubyOn;
+      document.body.classList.toggle("hide-ruby", !rubyOn);
+      const btn = document.getElementById("ruby-btn");
+      btn.textContent = rubyOn ? "Furigana: Bật (ON)" : "Furigana: Tắt (OFF)";
+      btn.classList.toggle("on", rubyOn);
+    }
+
+    function stopAudio() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function goHome() {
+      stopAudio();
+      view = "home";
+      render();
+    }
+
+    function selectDuration(count) {
+      selectedCount = count;
+      render();
+    }
+
+    function selectMode(mode) {
+      selectedMode = mode;
+      render();
+    }
+
+    function buildQueue(mode, count) {
+      let pool = [];
+      if (mode === "listening") {
+        pool = QUESTIONS.filter(q => q.type === "listening");
+      } else if (mode === "kanji") {
+        pool = QUESTIONS.filter(q => q.type === "kanji");
+      } else if (mode === "weak") {
+        pool = QUESTIONS.filter(q => state.weakIds.includes(q.id));
+      } else {
+        const lList = QUESTIONS.filter(q => q.type === "listening");
+        const kList = QUESTIONS.filter(q => q.type === "kanji");
+        const maxLen = Math.max(lList.length, kList.length);
+        for (let i = 0; i < maxLen; i++) {
+          if (i < lList.length) pool.push(lList[i]);
+          if (i < kList.length) pool.push(kList[i]);
+        }
+      }
+      if (!pool.length) return [];
+      const result = [];
+      for (let i = 0; i < count; i++) {
+        result.push(pool[i % pool.length]);
+      }
+      return result;
+    }
+
+    function startSession(overrideMode = null) {
+      stopAudio();
+      if (overrideMode) selectedMode = overrideMode;
+      const queue = buildQueue(selectedMode, selectedCount);
+      if (!queue.length) {
+        alert("Hiện chưa có câu sai nào để ôn tập. Hãy làm thử bài Nghe hoặc Kanji trước nhé!");
+        return;
+      }
+      sessionQueue = queue;
+      sessionIndex = 0;
+      sessionCorrect = 0;
+      view = "quiz";
+      render();
+    }
+
+    function playListening(qId, rate = 1.0) {
+      const q = QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+      stopAudio();
+
+      if (q.audioFile) {
+        const audio = new Audio(q.audioFile);
+        audio.playbackRate = rate;
+        currentAudio = audio;
+        audio.play().catch(() => {
+          speakFallback(q.speechText, rate);
+        });
+      } else {
+        speakFallback(q.speechText, rate);
+      }
+    }
+
+    function speakFallback(text, rate = 0.95) {
+      if (!("speechSynthesis" in window)) {
+        alert("Trình duyệt này chưa hỗ trợ đọc tiếng Nhật.");
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ja-JP";
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleScript() {
+      const el = document.getElementById("script-box");
+      if (el) el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+
+    function answerQuestion(qId, choiceIdx, correctIdx) {
+      stopAudio();
+      state.total += 1;
+      const isOk = choiceIdx === correctIdx;
+      if (isOk) {
+        state.correct += 1;
+        sessionCorrect += 1;
+        state.weakIds = state.weakIds.filter(id => id !== qId);
+      } else if (!state.weakIds.includes(qId)) {
+        state.weakIds.push(qId);
+      }
+      saveState();
+
+      const q = QUESTIONS.find(item => item.id === qId);
+      const fb = document.getElementById("feedback");
+      const isLast = sessionIndex >= sessionQueue.length - 1;
+      fb.className = `feedback ${isOk ? "ok" : "ng"}`;
+      fb.innerHTML = `
+        <div><strong>${isOk ? "✅ Chính xác! (せいかい!)" : "❌ Chưa đúng rồi!"}</strong> — Đáp án đúng: <strong>${q.plainChoices[correctIdx]}</strong></div>
+        <div class="vi-box"><strong>🇻🇳 Giải thích:</strong> ${q.viExplain}</div>
+        <button class="next-btn" onclick="nextStep()">${isLast ? "Xem kết quả bài học 🎉" : "Câu tiếp theo →"}</button>
+      `;
+      document.querySelectorAll(".choice-btn").forEach(b => b.disabled = true);
+    }
+
+    function nextStep() {
+      stopAudio();
+      if (sessionIndex + 1 < sessionQueue.length) {
+        sessionIndex += 1;
+        render();
+      } else {
+        state.sessions += 1;
+        saveState();
+        view = "summary";
+        render();
+      }
+    }
+
+    function renderHome() {
+      const acc = state.total > 0 ? Math.round((state.correct / state.total) * 100) : 0;
+      const modeNames = {
+        mix: "Tổng hợp Nghe + Kanji",
+        listening: "Luyện Nghe (28 câu)",
+        kanji: "Học Kanji (38 câu)",
+        weak: `Ôn câu sai (${state.weakIds.length} câu)`
+      };
+
+      return `
+        <div class="hero-banner">
+          <div class="hero-greet">Xin chào! Chinh phục JLPT N4 cùng nhau nhé 🌸</div>
+          <h2 class="hero-title">Hôm nay bạn học bao nhiêu phút?</h2>
+          <p class="hero-sub">Chỉ cần 5–10 phút mỗi ngày khi rảnh hoặc sau giờ làm cũng rất tốt!</p>
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <div class="kpi-val">${acc}%</div>
+              <div class="kpi-lbl">Độ chính xác (${state.correct}/${state.total})</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">${state.weakIds.length}</div>
+              <div class="kpi-lbl">Câu cần ôn lại</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">${state.sessions}</div>
+              <div class="kpi-lbl">Bài đã hoàn thành</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-label">⏱️ Chọn thời lượng học hôm nay</div>
+          <div class="duration-grid">
+            <button class="dur-btn ${selectedCount === 5 ? "active" : ""}" onclick="selectDuration(5)">
+              <span class="dur-main">⚡ 5 phút</span>
+              <span class="dur-sub">5 câu • Nhẹ nhàng</span>
+            </button>
+            <button class="dur-btn ${selectedCount === 10 ? "active" : ""}" onclick="selectDuration(10)">
+              <span class="dur-main">🌸 10 phút</span>
+              <span class="dur-sub">10 câu • Tiêu chuẩn</span>
+            </button>
+            <button class="dur-btn ${selectedCount === 20 ? "active" : ""}" onclick="selectDuration(20)">
+              <span class="dur-main">🔥 20 phút</span>
+              <span class="dur-sub">20 câu • Tăng tốc</span>
+            </button>
+          </div>
+
+          <div class="section-label">📚 Chọn nội dung luyện tập</div>
+          <div class="menu-grid">
+            <button class="menu-card" onclick="selectMode('listening')">
+              <span class="menu-icon">🎧</span>
+              <span class="menu-title">Luyện nghe</span>
+              <span class="menu-desc">Nghe hội thoại & chọn đáp án</span>
+              <span class="menu-tag">28 câu</span>
+            </button>
+            <button class="menu-card" onclick="selectMode('kanji')">
+              <span class="menu-icon">🈶</span>
+              <span class="menu-title">Học Kanji</span>
+              <span class="menu-desc">Cách đọc, chữ Hán & ngữ cảnh</span>
+              <span class="menu-tag">38 câu</span>
+            </button>
+            <button class="menu-card" onclick="selectMode('weak')">
+              <span class="menu-icon">🔁</span>
+              <span class="menu-title">Ôn câu sai</span>
+              <span class="menu-desc">Luyện lại câu chưa đúng</span>
+              <span class="menu-tag">${state.weakIds.length} câu</span>
+            </button>
+            <button class="menu-card" onclick="selectMode('mix')">
+              <span class="menu-icon">✨</span>
+              <span class="menu-title">Tổng hợp N4</span>
+              <span class="menu-desc">Xen kẽ Nghe và Kanji</span>
+              <span class="menu-tag">66 câu</span>
+            </button>
+          </div>
+
+          <button class="cta-btn" onclick="startSession()">
+            Bắt đầu học ngay (${selectedCount} câu) →
+            <span class="cta-sub">Chế độ đang chọn: ${modeNames[selectedMode]}</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const q = sessionQueue[sessionIndex];
+      let mediaHtml = "";
+      if (q.type === "listening") {
+        mediaHtml = `
+          <div class="audio-row">
+            <button class="audio-btn" onclick="playListening('${q.id}', 1.0)">🔊 Nghe bình thường</button>
+            <button class="slow-btn" onclick="playListening('${q.id}', 0.75)">🐢 Nghe chậm</button>
+          </div>
+          <button class="script-toggle" onclick="toggleScript()">👁️ Hiện / Ẩn lời thoại tiếng Nhật</button>
+          <div id="script-box" class="script-text">${q.scriptHtml}</div>
+        `;
+      } else if (q.contextHtml) {
+        mediaHtml = `<div class="context-box">${q.contextHtml}</div>`;
+      } else {
+        mediaHtml = `<div class="kanji-big">${q.kanjiHtml}</div>`;
+      }
+
+      const choicesHtml = q.choicesHtml.map((c, cIdx) =>
+        `<button class="choice-btn" onclick="answerQuestion('${q.id}', ${cIdx}, ${q.answerIndex})">${cIdx + 1}. ${c}</button>`
+      ).join("");
+
+      return `
+        <div class="card">
+          <div>
+            <span class="badge">${q.tag}</span>
+            <span class="q-progress">Câu ${sessionIndex + 1} / ${sessionQueue.length}</span>
+          </div>
+          ${mediaHtml}
+          <p style="font-weight:700; font-size:1rem; margin:12px 0 6px;">${q.questionHtml}</p>
+          <div class="choices">${choicesHtml}</div>
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `;
+    }
+
+    function renderSummary() {
+      const rate = sessionQueue.length > 0 ? Math.round((sessionCorrect / sessionQueue.length) * 100) : 0;
+      return `
+        <div class="card summary-box">
+          <span class="badge">Hoàn thành bài học 🎉</span>
+          <div class="summary-score">${sessionCorrect} / ${sessionQueue.length} câu đúng (${rate}%)</div>
+          <p style="color:var(--muted); margin:6px 0 14px;">
+            ${rate >= 80 ? "Tuyệt vời lắm! Bạn đang tiến bộ rất nhanh!" : "Làm tốt lắm! Hôm nay học thế là đã có bước tiến rồi, hôm sau ôn tiếp nhé!"}
+          </p>
+          <button class="cta-btn" onclick="startSession()">Học tiếp thêm ${selectedCount} câu →</button>
+          <button class="next-btn" style="background:#555; margin-top:10px;" onclick="goHome()">🏠 Về trang chủ</button>
+        </div>
+      `;
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      if (view === "quiz") {
+        app.innerHTML = renderQuiz();
+      } else if (view === "summary") {
+        app.innerHTML = renderSummary();
+      } else {
+        app.innerHTML = renderHome();
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
