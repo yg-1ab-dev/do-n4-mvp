@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N4 聴解＆漢字 MVP (日/VI)</title>
+  <style>
+    :root {
+      --bg: #fff8fb;
+      --card: #ffffff;
+      --primary: #e91e63;
+      --primary-light: #fce4ec;
+      --text: #222222;
+      --muted: #666666;
+      --ok: #2e7d32;
+      --ng: #c62828;
+      --border: #f0d6e0;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 44px; }
+    header {
+      background: linear-gradient(135deg, #ff4081, #ad1457);
+      color: #fff; padding: 16px; position: sticky; top: 0; z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    header h1 { margin: 0; font-size: 1.1rem; }
+    header p { margin: 4px 0 0; font-size: 0.8rem; opacity: 0.92; }
+    .container { max-width: 540px; margin: 14px auto; padding: 0 12px; }
+    .stats { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .mini-btn {
+      padding: 7px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; color: var(--text); font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .mini-btn.on { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 10px 6px; border: 1px solid var(--border); background: var(--card);
+      border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 8px;
+      border-radius: 999px; background: var(--primary-light); color: var(--primary); margin-bottom: 8px;
+    }
+    .kanji-big { font-size: 2.5rem; font-weight: 800; text-align: center; margin: 10px 0; }
+    .audio-row { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .audio-btn {
+      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      background: #212121; color: #fff; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+    }
+    .slow-btn {
+      width: 100%; padding: 12px 8px; border: 1px solid #212121; border-radius: 10px;
+      background: #fff; color: #212121; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .choices { display: grid; gap: 8px; margin-top: 10px; }
+    .choice-btn {
+      text-align: left; padding: 12px; border: 1px solid #ddd; background: #fff;
+      border-radius: 10px; font-size: 0.95rem; cursor: pointer; line-height: 1.45;
+    }
+    .choice-btn:hover { border-color: var(--primary); background: #fff5f8; }
+    .feedback {
+      margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 0.9rem; line-height: 1.5;
+      display: none;
+    }
+    .feedback.ok { display: block; background: #e8f5e9; border: 1px solid #a5d6a7; color: var(--ok); }
+    .feedback.ng { display: block; background: #ffebee; border: 1px solid #ef9a9a; color: var(--ng); }
+    .vi-box { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(0,0,0,0.15); color: #222; }
+    .next-btn {
+      margin-top: 12px; width: 100%; padding: 11px; border: none; border-radius: 10px;
+      background: var(--primary); color: #fff; font-weight: 700; cursor: pointer;
+    }
+    .script-toggle { font-size: 0.8rem; color: var(--primary); background: none; border: none; cursor: pointer; text-decoration: underline; padding: 0; }
+    .script-text { display: none; margin-top: 8px; padding: 10px; background: #fafafa; border-radius: 8px; font-size: 0.9rem; line-height: 1.6; }
+    rt { font-size: 0.65em; }
+    body.hide-ruby rt { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>JLPT N4 聴解＆漢字 特化MVP</h1>
+    <p>Dành cho người học tiếng Việt • Nghe hiểu & Chữ Hán</p>
+  </header>
+
+  <div class="container">
+    <div class="stats">
+      <span id="stat-score">せいかいりつ: 0/0</span>
+      <span id="stat-weak">にがてストック: 0もん</span>
+    </div>
+
+    <div class="toolbar">
+      <button id="ruby-btn" class="mini-btn on" onclick="toggleRuby()">ふりがな: あり (ON)</button>
+      <button class="mini-btn" onclick="resetProgress()">きろくをリセット</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchMode('listening')">① きく (Nghe)</button>
+      <button class="tab-btn" onclick="switchMode('kanji')">② かんじ (Hán)</button>
+      <button class="tab-btn" onclick="switchMode('weak')">③ にがてふくしゅう</button>
+    </div>
+
+    <div id="app"></div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: "L01",
+        type: "listening",
+        tag: "きく・カフェ／じかんへんこう",
+        audioText: "すみません。今日の待ち合わせですが、三時から四時に変えてもいいですか。電車が少しおくれていて。",
+        scriptHtml: "すみません。<ruby>今日<rt>きょう</rt></ruby>の<ruby>待<rt>ま</rt></ruby>ちあわせですが、<ruby>三時<rt>さんじ</rt></ruby>から<ruby>四時<rt>よじ</rt></ruby>に<ruby>変<rt>か</rt></ruby>えてもいいですか。<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>しおくれていて。",
+        questionHtml: "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>に<ruby>会<rt>あ</rt></ruby>いたいと<ruby>言<rt>い</rt></ruby>っていますか？",
+        choicesHtml: ["<ruby>2時<rt>にじ</rt></ruby>", "<ruby>3時<rt>さんじ</rt></ruby>", "<ruby>4時<rt>よじ</rt></ruby>", "<ruby>5時<rt>ごじ</rt></ruby>"],
+        plainChoices: ["2時", "3時", "4時", "5時"],
+        answerIndex: 2,
+        viExplain: "Người nói xin đổi giờ hẹn từ 3 giờ (三時) sang 4 giờ (四時) vì tàu bị trễ. Đáp án đúng là 4時."
+      },
+      {
+        id: "L02",
+        type: "listening",
+        tag: "きく・かいもの／いいかえ",
+        audioText: "このかばん、ちょっと高いですね。もう少し安いのがありますか。はい、こちらのは千円です。",
+        scriptHtml: "このかばん、ちょっと<ruby>高<rt>たか</rt></ruby>いですね。もう<ruby>少<rt>すこ</rt></ruby>し<ruby>安<rt>やす</rt></ruby>いのがありますか。はい、こちらのは<ruby>千円<rt>せんえん</rt></ruby>です。",
+        questionHtml: "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>のおすすめのかばんはいくらですか？",
+        choicesHtml: ["500<ruby>円<rt>えん</rt></ruby>", "1,000<ruby>円<rt>えん</rt></ruby>", "2,000<ruby>円<rt>えん</rt></ruby>", "3,000<ruby>円<rt>えん</rt></ruby>"],
+        plainChoices: ["500円", "1,000円", "2,000円", "3,000円"],
+        answerIndex: 1,
+        viExplain: "Khi được hỏi có cái nào rẻ hơn không, nhân viên chỉ cái giá 1,000円 (千円). Đáp án đúng là 1,000円."
+      },
+      {
+        id: "K01",
+        type: "kanji",
+        tag: "かんじ・よみかた",
+        kanjiHtml: "<ruby>急<rt>いそ</rt></ruby>ぐ",
+        questionHtml: "「<ruby>急<rt>いそ</rt></ruby>ぐ」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["いそぐ", "およぐ", "さわぐ", "つづく"],
+        plainChoices: ["いそぐ", "およぐ", "さわぐ", "つづく"],
+        answerIndex: 0,
+        viExplain: "急ぐ (cấp) đọc là いそぐ, nghĩa là 'vội vàng, gấp gáp'. Dễ nhầm với およぐ (bơi) hoặc さわぐ (làm ồn)."
+      },
+      {
+        id: "K02",
+        type: "kanji",
+        tag: "かんじ・にたかたちのくべつ",
+        kanjiHtml: "<ruby>練習<rt>れんしゅう</rt></ruby>",
+        questionHtml: "「れんしゅう」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>練集<rt>れんしゅう</rt></ruby>", "<ruby>練習<rt>れんしゅう</rt></ruby>", "<ruby>連修<rt>れんしゅう</rt></ruby>", "<ruby>連集<rt>れんしゅう</rt></ruby>"],
+        plainChoices: ["練集", "練習", "連修", "連集"],
+        answerIndex: 1,
+        viExplain: "練習 nghĩa là 'luyện tập'. Chú ý chữ 習 (tập) chứ không phải 集 (tập hợp)."
+      }
+    ];
+
+    const STORAGE_KEY = "n4_mvp_progress_v2";
+    let state = loadState();
+    let currentMode = "listening";
+    let currentIndex = 0;
+    let rubyOn = true;
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { total: 0, correct: 0, weakIds: [] };
+      } catch {
+        return { total: 0, correct: 0, weakIds: [] };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateStats();
+    }
+
+    function resetProgress() {
+      if (!confirm("せいかいりつと にがてストックを ぜんぶ けすよ？")) return;
+      state = { total: 0, correct: 0, weakIds: [] };
+      saveState();
+      render();
+    }
+
+    function toggleRuby() {
+      rubyOn = !rubyOn;
+      document.body.classList.toggle("hide-ruby", !rubyOn);
+      const btn = document.getElementById("ruby-btn");
+      btn.textContent = rubyOn ? "ふりがな: あり (ON)" : "ふりがな: なし (OFF)";
+      btn.classList.toggle("on", rubyOn);
+    }
+
+    function updateStats() {
+      document.getElementById("stat-score").textContent = `せいかいりつ: ${state.correct}/${state.total}`;
+      document.getElementById("stat-weak").textContent = `にがてストック: ${state.weakIds.length}もん`;
+    }
+
+    function getPool() {
+      if (currentMode === "weak") {
+        return QUESTIONS.filter(q => state.weakIds.includes(q.id));
+      }
+      return QUESTIONS.filter(q => q.type === currentMode);
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      currentIndex = 0;
+      document.querySelectorAll(".tab-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", ["listening", "kanji", "weak"][idx] === mode);
+      });
+      render();
+    }
+
+    function speakJapanese(text, rate = 0.95) {
+      if (!("speechSynthesis" in window)) {
+        alert("このブラウザは おんせいよみあげに たいおうしてないみたい！");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ja-JP";
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleScript() {
+      const el = document.getElementById("script-box");
+      if (el) el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+
+    function answerQuestion(qId, choiceIdx, correctIdx) {
+      state.total += 1;
+      const isOk = choiceIdx === correctIdx;
+      if (isOk) {
+        state.correct += 1;
+        state.weakIds = state.weakIds.filter(id => id !== qId);
+      } else if (!state.weakIds.includes(qId)) {
+        state.weakIds.push(qId);
+      }
+      saveState();
+
+      const q = QUESTIONS.find(item => item.id === qId);
+      const fb = document.getElementById("feedback");
+      fb.className = `feedback ${isOk ? "ok" : "ng"}`;
+      fb.innerHTML = `
+        <div><strong>${isOk ? "⭕ せいかい！(Đúng rồi!)" : "❌ ざんねん！(Chưa đúng)"}</strong> — せいかい: ${q.plainChoices[correctIdx]}</div>
+        <div class="vi-box"><strong>🇻🇳 Giải thích:</strong> ${q.viExplain}</div>
+        <button class="next-btn" onclick="nextQuestion()">つぎのもんだいへ (Câu tiếp theo)</button>
+      `;
+      document.querySelectorAll(".choice-btn").forEach(b => b.disabled = true);
+    }
+
+    function nextQuestion() {
+      const pool = getPool();
+      if (!pool.length) { render(); return; }
+      currentIndex = (currentIndex + 1) % pool.length;
+      render();
+    }
+
+    function render() {
+      updateStats();
+      const app = document.getElementById("app");
+      const pool = getPool();
+
+      if (currentMode === "weak" && pool.length === 0) {
+        app.innerHTML = `<div class="card"><span class="badge">にがてふくしゅう</span><p>いま、にがてストックは 0こ！きく・かんじで まちがえたもんだいが ここに じどうで しまわれるよ〜✨</p></div>`;
+        return;
+      }
+
+      const q = pool[currentIndex % pool.length];
+      let mediaHtml = "";
+      if (q.type === "listening") {
+        const escaped = q.audioText.replace(/'/g, "\\'");
+        mediaHtml = `
+          <div class="audio-row">
+            <button class="audio-btn" onclick="speakJapanese('${escaped}', 0.95)">🔊 おんせいをきく</button>
+            <button class="slow-btn" onclick="speakJapanese('${escaped}', 0.72)">🐢 ゆっくり</button>
+          </div>
+          <button class="script-toggle" onclick="toggleScript()">ことばを みる／かくす</button>
+          <div id="script-box" class="script-text">${q.scriptHtml}</div>
+        `;
+      } else {
+        mediaHtml = `<div class="kanji-big">${q.kanjiHtml}</div>`;
+      }
+
+      const choicesHtml = q.choicesHtml.map((c, idx) =>
+        `<button class="choice-btn" onclick="answerQuestion('${q.id}', ${idx}, ${q.answerIndex})">${idx + 1}. ${c}</button>`
+      ).join("");
+
+      app.innerHTML = `
+        <div class="card">
+          <span class="badge">${q.tag}</span>
+          ${mediaHtml}
+          <p style="font-weight:700; margin:12px 0 6px;">${q.questionHtml}</p>
+          <div class="choices">${choicesHtml}</div>
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
