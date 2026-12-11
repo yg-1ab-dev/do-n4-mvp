@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>N4 聴解＆漢字 MVP (日/VI)</title>
+  <title>Đỗ N4! - 聴解＆漢字 MVP (日/VI)</title>
   <style>
     :root {
       --bg: #fff8fb;
@@ -50,7 +50,7 @@
       display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 8px;
       border-radius: 999px; background: var(--primary-light); color: var(--primary); margin-bottom: 8px;
     }
-    .kanji-big { font-size: 2.5rem; font-weight: 800; text-align: center; margin: 10px 0; }
+    .kanji-big { font-size: 2.3rem; font-weight: 800; text-align: center; margin: 10px 0; }
     .audio-row { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-bottom: 8px; }
     .audio-btn {
       width: 100%; padding: 12px; border: none; border-radius: 10px;
@@ -85,7 +85,7 @@
 </head>
 <body>
   <header>
-    <h1>JLPT N4 聴解＆漢字 特化MVP</h1>
+    <h1>Đỗ N4! - 聴解＆漢字 特化MVP</h1>
     <p>Dành cho người học tiếng Việt • Nghe hiểu & Chữ Hán</p>
   </header>
 
@@ -115,7 +115,7 @@
         id: "L01",
         type: "listening",
         tag: "きく・カフェ／じかんへんこう",
-        audioText: "すみません。今日の待ち合わせですが、三時から四時に変えてもいいですか。電車が少しおくれていて。",
+        speechText: "すみません。きょうの まちあわせ ですが、さんじから よじに かえても いいですか。でんしゃが すこし おくれていて。",
         scriptHtml: "すみません。<ruby>今日<rt>きょう</rt></ruby>の<ruby>待<rt>ま</rt></ruby>ちあわせですが、<ruby>三時<rt>さんじ</rt></ruby>から<ruby>四時<rt>よじ</rt></ruby>に<ruby>変<rt>か</rt></ruby>えてもいいですか。<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>しおくれていて。",
         questionHtml: "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>に<ruby>会<rt>あ</rt></ruby>いたいと<ruby>言<rt>い</rt></ruby>っていますか？",
         choicesHtml: ["<ruby>2時<rt>にじ</rt></ruby>", "<ruby>3時<rt>さんじ</rt></ruby>", "<ruby>4時<rt>よじ</rt></ruby>", "<ruby>5時<rt>ごじ</rt></ruby>"],
@@ -127,7 +127,7 @@
         id: "L02",
         type: "listening",
         tag: "きく・かいもの／いいかえ",
-        audioText: "このかばん、ちょっと高いですね。もう少し安いのがありますか。はい、こちらのは千円です。",
+        speechText: "このかばん、ちょっと たかいですね。もうすこし やすいのが ありますか。はい、こちらは せんえんです。",
         scriptHtml: "このかばん、ちょっと<ruby>高<rt>たか</rt></ruby>いですね。もう<ruby>少<rt>すこ</rt></ruby>し<ruby>安<rt>やす</rt></ruby>いのがありますか。はい、こちらのは<ruby>千円<rt>せんえん</rt></ruby>です。",
         questionHtml: "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>のおすすめのかばんはいくらですか？",
         choicesHtml: ["500<ruby>円<rt>えん</rt></ruby>", "1,000<ruby>円<rt>えん</rt></ruby>", "2,000<ruby>円<rt>えん</rt></ruby>", "3,000<ruby>円<rt>えん</rt></ruby>"],
@@ -150,7 +150,7 @@
         id: "K02",
         type: "kanji",
         tag: "かんじ・にたかたちのくべつ",
-        kanjiHtml: "<ruby>練習<rt>れんしゅう</rt></ruby>",
+        kanjiHtml: "れんしゅう",
         questionHtml: "「れんしゅう」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
         choicesHtml: ["<ruby>練集<rt>れんしゅう</rt></ruby>", "<ruby>練習<rt>れんしゅう</rt></ruby>", "<ruby>連修<rt>れんしゅう</rt></ruby>", "<ruby>連集<rt>れんしゅう</rt></ruby>"],
         plainChoices: ["練集", "練習", "連修", "連集"],
@@ -159,7 +159,7 @@
       }
     ];
 
-    const STORAGE_KEY = "n4_mvp_progress_v2";
+    const STORAGE_KEY = "do_n4_mvp_progress_v4";
     let state = loadState();
     let currentMode = "listening";
     let currentIndex = 0;
@@ -273,7 +273,7 @@
       const q = pool[currentIndex % pool.length];
       let mediaHtml = "";
       if (q.type === "listening") {
-        const escaped = q.audioText.replace(/'/g, "\\'");
+        const escaped = q.speechText.replace(/'/g, "\\'");
         mediaHtml = `
           <div class="audio-row">
             <button class="audio-btn" onclick="speakJapanese('${escaped}', 0.95)">🔊 おんせいをきく</button>
