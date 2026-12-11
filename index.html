@@ -116,7 +116,7 @@
         id: "L01",
         type: "listening",
         tag: "きく・カフェ／じかんへんこう",
-        speechText: "すみません。きょうの まちあわせ ですが、さんじから よじに かえても いいですか。でんしゃが すこし おくれていて。",
+        speechText: "すみません。きょうの まちあわせは、さんじでした。でも、でんしゃが おくれていて。よじに かえても いいですか。",
         scriptHtml: "すみません。<ruby>今日<rt>きょう</rt></ruby>の<ruby>待<rt>ま</rt></ruby>ちあわせですが、<ruby>三時<rt>さんじ</rt></ruby>から<ruby>四時<rt>よじ</rt></ruby>に<ruby>変<rt>か</rt></ruby>えてもいいですか。<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>しおくれていて。",
         questionHtml: "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>に<ruby>会<rt>あ</rt></ruby>いたいと<ruby>言<rt>い</rt></ruby>っていますか？",
         choicesHtml: ["<ruby>2時<rt>にじ</rt></ruby>", "<ruby>3時<rt>さんじ</rt></ruby>", "<ruby>4時<rt>よじ</rt></ruby>", "<ruby>5時<rt>ごじ</rt></ruby>"],
@@ -199,14 +199,14 @@
         tag: "かんじ・せいかつ",
         kanjiHtml: "びょういん",
         questionHtml: "「びょういん」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
-        choicesHtml: ["<ruby>病員<rt>びょういん</rt></ruby>", "<ruby>病院<rt>びょういん</rt></ruby>", "<ruby>病院<rt>びょういん</rt></ruby>のまちがい", "<ruby>病医<rt>びょういん</rt></ruby>"],
-        plainChoices: ["病員", "病院", "病院のまちがい", "病医"],
+        choicesHtml: ["<ruby>病員<rt>びょういん</rt></ruby>", "<ruby>病院<rt>びょういん</rt></ruby>", "<ruby>病医<rt>びょういん</rt></ruby>", "<ruby>病院<rt>びょういん</rt></ruby>"],
+        plainChoices: ["病員", "病院", "病医", "病院"],
         answerIndex: 1,
         viExplain: "病院 (bệnh viện) nghĩa là 'bệnh viện'. Chú ý chữ 院 (viện)."
       }
     ];
 
-    const STORAGE_KEY = "do_n4_mvp_progress_v5";
+    const STORAGE_KEY = "do_n4_mvp_progress_v6";
     let state = loadState();
     let currentMode = "listening";
     let currentIndex = 0;
