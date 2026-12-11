@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đỗ N4! - 聴解＆漢字 MVP (日/VI)</title>
+  <title>Đỗ N4! - 聴解＆漢字 メガ盛り (日/VI)</title>
   <style>
     :root {
       --bg: #fff8fb;
@@ -86,8 +86,8 @@
 </head>
 <body>
   <header>
-    <h1>Đỗ N4! - 聴解＆漢字 特化MVP</h1>
-    <p>Dành cho người học tiếng Việt • Nghe hiểu & Chữ Hán</p>
+    <h1>Đỗ N4! - 聴解＆漢字 メガ盛り</h1>
+    <p>Dành cho người học tiếng Việt • Nghe hiểu (28 câu) & Chữ Hán (38 câu)</p>
   </header>
 
   <div class="container">
@@ -112,151 +112,573 @@
 
   <script>
     const QUESTIONS = [
+      // ===== 聴解 (L01 - L28) =====
       {
-        id: "L01",
-        type: "listening",
-        tag: "N4きく・じかんへんこう",
+        id: "L01", type: "listening", tag: "N4きく・じかんへんこう", audioFile: "audio/L01.mp3",
         speechText: "すみません。きょうの まちあわせは、さんじでした。でも、でんしゃが おくれていて。よじに かえても いいですか。",
         scriptHtml: "すみません。<ruby>今日<rt>きょう</rt></ruby>の<ruby>待<rt>ま</rt></ruby>ちあわせですが、<ruby>三時<rt>さんじ</rt></ruby>から<ruby>四時<rt>よじ</rt></ruby>に<ruby>変<rt>か</rt></ruby>えてもいいですか。<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>しおくれていて。",
         questionHtml: "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>に<ruby>会<rt>あ</rt></ruby>いたいと<ruby>言<rt>い</rt></ruby>っていますか？",
         choicesHtml: ["<ruby>2時<rt>にじ</rt></ruby>", "<ruby>3時<rt>さんじ</rt></ruby>", "<ruby>4時<rt>よじ</rt></ruby>", "<ruby>5時<rt>ごじ</rt></ruby>"],
-        plainChoices: ["2時", "3時", "4時", "5時"],
-        answerIndex: 2,
+        plainChoices: ["2時", "3時", "4時", "5時"], answerIndex: 2,
         viExplain: "Ban đầu hẹn 3 giờ (三時), nhưng vì tàu trễ nên người nói xin đổi sang 4 giờ (四時). Đáp án là 4時."
       },
       {
-        id: "L02",
-        type: "listening",
-        tag: "N4きく・あとだしへんこう",
+        id: "L02", type: "listening", tag: "N4きく・あとだしへんこう", audioFile: "audio/L02.mp3",
         speechText: "あしたの ひるごはん、カレーに しようかな。あ、でも きのうも カレーを たべたから、ラーメンに します。",
         scriptHtml: "<ruby>明日<rt>あした</rt></ruby>の<ruby>昼<rt>ひる</rt></ruby>ごはん、カレーにしようかな。あ、でも<ruby>昨日<rt>きのう</rt></ruby>もカレーを<ruby>食<rt>た</rt></ruby>べたから、ラーメンにします。",
         questionHtml: "この<ruby>人<rt>ひと</rt></ruby>はあしたの ひるごはんに なにを たべますか？",
         choicesHtml: ["カレー", "ラーメン", "パン", "うどん"],
-        plainChoices: ["カレー", "ラーメン", "パン", "うどん"],
-        answerIndex: 1,
+        plainChoices: ["カレー", "ラーメン", "パン", "うどん"], answerIndex: 1,
         viExplain: "Bẫy thường gặp của N4: đầu câu nói 'nhỉ định ăn cà ri', nhưng cuối câu đổi ý thành 'ăn ramen (ラーメン)' vì hôm qua vừa ăn cà ri."
       },
       {
-        id: "L03",
-        type: "listening",
-        tag: "N4きく・そくおん「っ」",
+        id: "L03", type: "listening", tag: "N4きく・そくおん「っ」", audioFile: "audio/L03.mp3",
         speechText: "すみません、ざっしを ろっさつ ください。はい、ろっさつ ですね。ありがとうございます。",
         scriptHtml: "すみません、<ruby>雑誌<rt>ざっし</rt></ruby>を<ruby>6冊<rt>ろっさつ</rt></ruby>ください。はい、<ruby>6冊<rt>ろっさつ</rt></ruby>ですね。ありがとうございます。",
         questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は<ruby>雑誌<rt>ざっし</rt></ruby>をなんさつ かいますか？",
         choicesHtml: ["1<ruby>冊<rt>さつ</rt></ruby>", "4<ruby>冊<rt>さつ</rt></ruby>", "6<ruby>冊<rt>さつ</rt></ruby>", "8<ruby>冊<rt>さつ</rt></ruby>"],
-        plainChoices: ["1冊", "4冊", "6冊", "8冊"],
-        answerIndex: 2,
+        plainChoices: ["1冊", "4冊", "6冊", "8冊"], answerIndex: 2,
         viExplain: "Nghe kỹ âm gấp đôi (っ) trong ろっさつ (6 quyển tạp chí). Đáp án là 6冊."
       },
       {
-        id: "L04",
-        type: "listening",
-        tag: "N4きく・アドバイス「〜ほうがいい」",
+        id: "L04", type: "listening", tag: "N4きく・アドバイス「〜ほうがいい」", audioFile: "audio/L04.mp3",
         speechText: "あたまが いたいです。きょうは プールに はいらない ほうが いいですよ。わかりました、やすみます。",
         scriptHtml: "<ruby>頭<rt>あたま</rt></ruby>がいたいです。<ruby>今日<rt>きょう</rt></ruby>はプールに<ruby>入<rt>はい</rt></ruby>らないほうがいいですよ。わかりました、<ruby>休<rt>やす</rt></ruby>みます。",
         questionHtml: "この<ruby>人<rt>ひと</rt></ruby>はきょう なにを しますか？",
         choicesHtml: ["プールに はいる", "やすむ", "はしる", "かいものに いく"],
-        plainChoices: ["プールに はいる", "やすむ", "はしる", "かいものに いく"],
-        answerIndex: 1,
+        plainChoices: ["プールに はいる", "やすむ", "はしる", "かいものに いく"], answerIndex: 1,
         viExplain: "Vì bị đau đầu nên được khuyên 'không nên đi bơi (入らないほうがいい)' và người đó đồng ý 'nghỉ ngơi (やすみます)'."
       },
       {
-        id: "L05",
-        type: "listening",
-        tag: "N4きく・おねがい「〜てくれませんか」",
+        id: "L05", type: "listening", tag: "N4きく・おねがい「〜てくれませんか」", audioFile: "audio/L05.mp3",
         speechText: "すみません、このにもつが おもくて。ちょっと てつだって くれませんか。ええ、いいですよ。",
         scriptHtml: "すみません、この<ruby>荷物<rt>にもつ</rt></ruby>が<ruby>重<rt>おも</rt></ruby>くて。ちょっと<ruby>手伝<rt>てつだ</rt></ruby>ってくれませんか。ええ、いいですよ。",
         questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は どうして 話しかけて いますか？",
         choicesHtml: ["みちを きくため", "にもつを てつだって もらうため", "じかんを きくため", "しゃしんを とるため"],
-        plainChoices: ["みちを きくため", "にもつを てつだって もらうため", "じかんを きくため", "しゃしんを とるため"],
-        answerIndex: 1,
+        plainChoices: ["みちを きくため", "にもつを てつだって もらうため", "じかんを きくため", "しゃしんを とるため"], answerIndex: 1,
         viExplain: "Người nói nhờ giúp đỡ vì hành lý nặng ('手伝ってくれませんか' = nhờ giúp đỡ một chút)."
       },
       {
-        id: "L06",
-        type: "listening",
-        tag: "N4きく・りゆう",
+        id: "L06", type: "listening", tag: "N4きく・りゆう", audioFile: "audio/L06.mp3",
         speechText: "きのうは どうして かいしゃを やすみましたか。びょういんに いったからです。いまは もう だいじょうぶです。",
         scriptHtml: "<ruby>昨日<rt>きのう</rt></ruby>はどうして<ruby>会社<rt>かいしゃ</rt></ruby>を<ruby>休<rt>やす</rt></ruby>みましたか。<ruby>病院<rt>びょういん</rt></ruby>に<ruby>行<rt>い</rt></ruby>ったからです。いまはもうだいじょうぶです。",
         questionHtml: "きのう どうして かいしゃを やすみましたか？",
         choicesHtml: ["りょこうに いったから", "びょういんに いったから", "あめが ふったから", "ねぼうしたから"],
-        plainChoices: ["りょこうに いったから", "びょういんに いったから", "あめが ふったから", "ねぼうしたから"],
-        answerIndex: 1,
+        plainChoices: ["りょこうに いったから", "びょういんに いったから", "あめが ふったから", "ねぼうしたから"], answerIndex: 1,
         viExplain: "Câu trả lời có '病院に行ったからです' (vì đã đi bệnh viện). Đáp án là びょういんに いったから."
       },
       {
-        id: "K01",
-        type: "kanji",
-        tag: "N4かんじ・よみかた",
+        id: "L07", type: "listening", tag: "N4きく・ばしょ／かいもの", audioFile: "audio/L07.mp3",
+        speechText: "すみません、パンは どこに ありますか。パンは むこうの みぎがわに ありますよ。ありがとうございます。",
+        scriptHtml: "すみません、パンはどこにありますか。パンはむこうの<ruby>右側<rt>みぎがわ</rt></ruby>にありますよ。ありがとうございます。",
+        questionHtml: "パンは どこに ありますか？",
+        choicesHtml: ["みぎがわ", "ひだりがわ", " entranceの ちかく", "2かい"],
+        plainChoices: ["みぎがわ", "ひだりがわ", "entranceの ちかく", "2かい"], answerIndex: 0,
+        viExplain: "Bánh mì ở phía bên phải đằng kia ('むこうの右側'). Đáp án là みぎがわ."
+      },
+      {
+        id: "L08", type: "listening", tag: "N4きく・ねだん／こうにゅう", audioFile: "audio/L08.mp3",
+        speechText: "このTシャツは いくらですか。1500えんです。2まい かうと 2800えんに なります。じゃあ、2まい ください。",
+        scriptHtml: "このTシャツはいくらですか。1,500<ruby>円<rt>えん</rt></ruby>です。2<ruby>枚<rt>まい</rt></ruby>かうと2,800<ruby>円<rt>えん</rt></ruby>になります。じゃあ、2<ruby>枚<rt>まい</rt></ruby>ください。",
+        questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は ぜんぶで いくら はらいますか？",
+        choicesHtml: ["1,500<ruby>円<rt>えん</rt></ruby>", "2,800<ruby>円<rt>えん</rt></ruby>", "3,000<ruby>円<rt>えん</rt></ruby>", "4,300<ruby>円<rt>えん</rt></ruby>"],
+        plainChoices: ["1,500円", "2,800円", "3,000円", "4,300円"], answerIndex: 1,
+        viExplain: "Mua 2 cái được giảm giá còn 2,800円 và người mua chọn mua 2 cái. Đáp án là 2,800円."
+      },
+      {
+        id: "L09", type: "listening", tag: "N4きく・てんき／よてい", audioFile: "audio/L09.mp3",
+        speechText: "あしたの ピクニック、あめが ふるかな。てんきよほうでは はれだって。よかったね！",
+        scriptHtml: "<ruby>明日<rt>あした</rt></ruby>のピクニック、<ruby>雨<rt>あめ</rt></ruby>がふるかな。<ruby>天気予報<rt>てんきよほう</rt></ruby>では<ruby>晴<rt>は</rt></ruby>れだって。よかったね！",
+        questionHtml: "あしたの てんきは どうなる と いっていますか？",
+        choicesHtml: ["あめ", "はれ", "くもり", "ゆき"],
+        plainChoices: ["あめ", "はれ", "くもり", "ゆき"], answerIndex: 1,
+        viExplain: "Dự báo thời tiết nói ngày mai trời nắng ('晴れ'). Đáp án là はれ."
+      },
+      {
+        id: "L10", type: "listening", tag: "N4きく・きょうみ／しゅみ", audioFile: "audio/L10.mp3",
+        speechText: "やすみの ひは なにを しますか。よく えいがを みに いきます。きょうも これから いきます。",
+        scriptHtml: "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>はなにをしますか。よく<ruby>映画<rt>えいが</rt></ruby>をみにいきます。きょうもこれからいきます。",
+        questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は やすみの ひに よく なにを しますか？",
+        choicesHtml: ["えいがを みる", "りょうりを つくる", "サッカーを する", "ほんを よむ"],
+        plainChoices: ["えいがを みる", "りょうりを つくる", "サッカーを する", "ほんを よむ"], answerIndex: 0,
+        viExplain: "Người này thường đi xem phim ('映画を見に行きます') vào ngày nghỉ. Đáp án là えいがを みる."
+      },
+      {
+        id: "L11", type: "listening", tag: "N4きく・どうぐ／つかい方", audioFile: "audio/L11.mp3",
+        speechText: "せんせい、じしょを つかっても いいですか。テストの ときは ダメですが、れんしゅうの ときは いいですよ。",
+        scriptHtml: "<ruby>先生<rt>せんせい</rt></ruby>、<ruby>辞書<rt>じしょ</rt></ruby>をつかってもいいですか。テストのときはダメですが、<ruby>練習<rt>れんしゅう</rt></ruby>のときはいいですよ。",
+        questionHtml: "いつ じしょを つかっても いいですか？",
+        choicesHtml: ["テストの とき", "れんしゅうの とき", "いつでも いい", "つかっては いけない"],
+        plainChoices: ["テストの とき", "れんしゅうの とき", "いつでも いい", "つかっては いけない"], answerIndex: 1,
+        viExplain: "Giáo viên nói lúc luyện tập ('練習のとき') thì được dùng từ điển. Đáp án là れんしゅうの とき."
+      },
+      {
+        id: "L12", type: "listening", tag: "N4きく・しんごう／みちあんない", audioFile: "audio/L12.mp3",
+        speechText: "えきまで どうやって いきますか。まっすぐ いって、コンビニを ひだりに まがると ありますよ。",
+        scriptHtml: "<ruby>駅<rt>えき</rt></ruby>までどうやっていきますか。まっすぐいって、コンビニを<ruby>左<rt>ひだり</rt></ruby>にまがるとありますよ。",
+        questionHtml: "コンビニを どう しますか？",
+        choicesHtml: ["みぎに まがる", "ひだりに まがる", "とおる だけ", "もどる"],
+        plainChoices: ["みぎに まがる", "ひだりに まがる", "とおる だけ", "もどる"], answerIndex: 1,
+        viExplain: "Đi thẳng rồi rẽ trái ở cửa hàng tiện lợi ('コンビニを左に曲がる'). Đáp án là ひだりに まがる."
+      },
+      {
+        id: "L13", type: "listening", tag: "N4きく・しごと／じかん", audioFile: "audio/L13.mp3",
+        speechText: "アルバイトは なんじから なんじまで ですか。9じから 17じまでです。ひるやすみが 1じかん あります。",
+        scriptHtml: "アルバイトは<ruby>何時<rt>なんじ</rt></ruby>から<ruby>何時<rt>なんじ</rt></ruby>までですか。9<ruby>時<rt>じ</rt></ruby>から17<ruby>時<rt>じ</rt></ruby>までです。<ruby>昼休<rt>ひるやす</rt></ruby>みが1<ruby>時間<rt>じかん</rt></ruby>あります。",
+        questionHtml: "ひるやすみは なんじかん ありますか？",
+        choicesHtml: ["30ぷん", "1じかん", "1じかんはん", "2じかん"],
+        plainChoices: ["30ぷん", "1じかん", "1じかんはん", "2じかん"], answerIndex: 1,
+        viExplain: "Nghỉ trưa 1 tiếng ('昼休みが1時間あります'). Đáp án là 1じかん."
+      },
+      {
+        id: "L14", type: "listening", tag: "N4きく・かんそう／きもち", audioFile: "audio/L14.mp3",
+        speechText: "にほんごの べんきょうは どうですか。かんじは むずかしいですが、かい話は たのしいです。",
+        scriptHtml: "<ruby>日本語<rt>にほんご</rt></ruby>のべんきょうはどうですか。<ruby>漢字<rt>かんじ</rt></ruby>はむずかしいですが、<ruby>会話<rt>かいわ</rt></ruby>はたのしいです。",
+        questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は なにが たのしいと いっていますか？",
+        choicesHtml: ["かんじ", "かいわ", "さくぶん", "ぶんぽう"],
+        plainChoices: ["かんじ", "かいわ", "さくぶん", "ぶんぽう"], answerIndex: 1,
+        viExplain: "Kanji khó nhưng hội thoại thì vui ('会話はたのしいです'). Đáp án là かいわ."
+      },
+      {
+        id: "L15", type: "listening", tag: "N4きく・あとだしへんこう・よてい", audioFile: "audio/L15.mp3",
+        speechText: "どようび、ともだちと うみに いく やくそくだったけど、あめだから やまに へんこうします。",
+        scriptHtml: "<ruby>土曜日<rt>どようび</rt></ruby>、ともだちと<ruby>海<rt>うみ</rt></ruby>にいくやくそくだったけど、あめだから<ruby>山<rt>やま</rt></ruby>にへんこうします。",
+        questionHtml: "どようび どこに いきますか？",
+        choicesHtml: ["うみ", "やま", "こうえん", "いえ"],
+        plainChoices: ["うみ", "やま", "こうえん", "いえ"], answerIndex: 1,
+        viExplain: "Ban đầu hẹn đi biển nhưng vì mưa nên đổi thành đi núi ('山に変更します'). Đáp án là やま."
+      },
+      {
+        id: "L16", type: "listening", tag: "N4きく・きょうみ・のりもの", audioFile: "audio/L16.mp3",
+        speechText: "どうやって かいしゃに いきますか。バスと でんしゃを つかいます。でんしゃの ほうが はやいです。",
+        scriptHtml: "どうやって<ruby>会社<rt>かいしゃ</rt></ruby>にいきますか。バスと<ruby>電車<rt>でんしゃ</rt></ruby>をつかいます。<ruby>電車<rt>でんしゃ</rt></ruby>のほうがはやいです。",
+        questionHtml: "どちらの ほうが はやいと いっていますか？",
+        choicesHtml: ["バス", "でんしゃ", "じてんしゃ", "あるくこと"],
+        plainChoices: ["バス", "でんしゃ", "じてんしゃ", "あるくこと"], answerIndex: 1,
+        viExplain: "Tàu điện nhanh hơn ('電車のほうがはやいです'). Đáp án là でんしゃ."
+      },
+      {
+        id: "L17", type: "listening", tag: "N4きく・かいもの・サイズ", audioFile: "audio/L17.mp3",
+        speechText: "このくつ、ちょっと きついですね。もう ひとつ おおきい サイズを もってきて ください。",
+        scriptHtml: "このくつ、ちょっときついですね。もうひとつおおきいサイズをもってきてください。",
+        questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は どんな くつが ほしいですか？",
+        choicesHtml: ["ちいさい くつ", "おおきい くつ", "あかい くつ", "やすい くつ"],
+        plainChoices: ["ちいさい くつ", "おおきい くつ", "あかい くつ", "やすい くつ"], answerIndex: 1,
+        viExplain: "Vì giày hơi chật nên muốn cỡ lớn hơn ('もうひとつおおきいサイズ'). Đáp án là おおきい くつ."
+      },
+      {
+        id: "L18", type: "listening", tag: "N4きく・おねがい・でんわ", audioFile: "audio/L18.mp3",
+        speechText: "もしもし、やまださんですか。いま でんわに でられません。あとで かけなおします。",
+        scriptHtml: "もしもし、やまださんですか。いまでんわにでられません。あとでかけなおします。",
+        questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は これから どう しますか？",
+        choicesHtml: ["すぐに いく", "あとで かけなおす", "メールを おくる", "でんわを きる"],
+        plainChoices: ["すぐに いく", "あとで かけなおす", "メールを おくる", "でんわを きる"], answerIndex: 1,
+        viExplain: "Nói sẽ gọi lại sau ('あとでかけなおします'). Đáp án là あとで かけなおす."
+      },
+      {
+        id: "L19", type: "listening", tag: "N4きく・アドバイス・けんこう", audioFile: "audio/L19.mp3",
+        speechText: "ねむいです。きょうは コーヒーを のまない ほうが いいですよ。そうですね、みずを のみます。",
+        scriptHtml: "ねむいです。きょうはコーヒーをのまないほうがいいですよ。そうですね、みずをのみます。",
+        questionHtml: "この<ruby>人<rt>ひと</rt></ruby>は なにを のみますか？",
+        choicesHtml: ["コーヒー", "みず", "おちゃ", "ジュース"],
+        plainChoices: ["コーヒー", "みず", "おちゃ", "ジュース"], answerIndex: 1,
+        viExplain: "Được khuyên không uống cà phê và chọn uống nước ('みずをのみます'). Đáp án là みず."
+      },
+      {
+        id: "L20", type: "listening", tag: "N4きく・じかん・でんしゃ", audioFile: "audio/L20.mp3",
+        speechText: "つぎの でんしゃは なんじに きますか。10ぷんに きます。いま 5ぷんだから、あと 5ぷんです。",
+        scriptHtml: "つぎのでんしゃは<ruby>何時<rt>なんじ</rt></ruby>にきますか。10<ruby>分<rt>ふん</rt></ruby>にきます。いま5<ruby>分<rt>ふん</rt></ruby>だから、あと5<ruby>分<rt>ふん</rt></ruby>です。",
+        questionHtml: "つぎの でんしゃが くるまで あと なんぷんですか？",
+        choicesHtml: ["3ぷん", "5ぷん", "10ぷん", "15ぷん"],
+        plainChoices: ["3ぷん", "5ぷん", "10ぷん", "15ぷん"], answerIndex: 1,
+        viExplain: "Tàu đến lúc 10 phút, hiện tại là 5 phút nên còn 5 phút ('あと5分'). Đáp án là 5ぷん."
+      },
+      {
+        id: "L21", type: "listening", tag: "N4きく・りゆう・かえる", audioFile: "audio/L21.mp3",
+        speechText: "もう かえるのですか。はい、こどもが まって いるので、さきに かえります。",
+        scriptHtml: "もうかえるのですか。はい、こどもがまっている<ruby>ので</ruby>、さきにかえります。",
+        questionHtml: "どうして さきに かえりますか？",
+        choicesHtml: ["こどもが まっているから", "あめが ふってきたから", "しごとが おわったから", "つかれたから"],
+        plainChoices: ["こどもが まっているから", "あめが ふってきたから", "しごとが おわったから", "つかれたから"], answerIndex: 0,
+        viExplain: "Về trước vì con đang đợi ('こどもがまっている'). Đáp án là こどもが まっているから."
+      },
+      {
+        id: "L22", type: "listening", tag: "N4きく・そくおん・ちいさい「つ」", audioFile: "audio/L22.mp3",
+        speechText: "きっぷを いつつ ください。はい、5まい ですね。1000えんです。",
+        scriptHtml: "きっぷを5<ruby>枚<rt>まい</rt></ruby>ください。はい、5<ruby>枚<rt>まい</rt></ruby>ですね。1,000<ruby>円<rt>えん</rt></ruby>です。",
+        questionHtml: "きっぷを なんまい かいますか？",
+        choicesHtml: ["3まい", "5まい", "7まい", "9まい"],
+        plainChoices: ["3まい", "5まい", "7まい", "9まい"], answerIndex: 1,
+        viExplain: "Mua 5 vé ('5枚' / いつつ). Đáp án là 5まい."
+      },
+      {
+        id: "L23", type: "listening", tag: "N4きく・ばしょ・わすれもの", audioFile: "audio/L23.mp3",
+        speechText: "かさを わすれました。さっき 図書館に ありましたよ。あ、ほんとうだ！ありがとう。",
+        scriptHtml: "かさをわすれました。さっき<ruby>図書館<rt>としょかん</rt></ruby>にありましたよ。あ、ほんとうだ！ありがとう。",
+        questionHtml: "かさは どこに ありましたか？",
+        choicesHtml: ["きょうしつ", "としょかん", "えき", "レストラン"],
+        plainChoices: ["きょうしつ", "としょかん", "えき", "レストラン"], answerIndex: 1,
+        viExplain: "Ô để quên ở thư viện ('図書館'). Đáp án là としょかん."
+      },
+      {
+        id: "L24", type: "listening", tag: "N4きく・あとだし・かいもの", audioFile: "audio/L24.mp3",
+        speechText: "りんごを 3こ かおうかな。あ、みかんも やすいから、みかんを 3こ にします。",
+        scriptHtml: "りんごを3こかおうかな。あ、みかんもやすいから、みかんを3こにします。",
+        questionHtml: "なにを かいますか？",
+        choicesHtml: ["りんご", "みかん", "バナナ", "ぶどう"],
+        plainChoices: ["りんご", "みかん", "バナナ", "ぶどう"], answerIndex: 1,
+        viExplain: "Đổi ý mua quýt vì rẻ ('みかんを3こにします'). Đáp án là みかん."
+      },
+      {
+        id: "L25", type: "listening", tag: "N4きく・おねがい・まど", audioFile: "audio/L25.mp3",
+        speechText: "ちょっと あついですね。まどを あけても いいですか。ええ、どうぞ。",
+        scriptHtml: "ちょっとあついですね。<ruby>窓<rt>まど</rt></ruby>をあけてもいいですか。ええ、どうぞ。",
+        questionHtml: "なにを しますか？",
+        choicesHtml: ["まどを しめる", "まどを あける", "エアコンを つける", "でんきを けす"],
+        plainChoices: ["まどを しめる", "まどを あける", "エアコンを つける", "でんきを けす"], answerIndex: 1,
+        viExplain: "Xin mở cửa sổ ('窓をあけてもいいですか'). Đáp án là まどを あける."
+      },
+      {
+        id: "L26", type: "listening", tag: "N4きく・じかん・かいぎ", audioFile: "audio/L26.mp3",
+        speechText: "かいぎは なんじから はじまりますか。10じはんです。15ふんまえに きて ください。",
+        scriptHtml: "<ruby>会議<rt>かいぎ</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>からはじまりますか。10<ruby>時<rt>じ</rt></ruby>はんです。15<ruby>分前<rt>ふんまえ</rt></ruby>にきてください。",
+        questionHtml: "なんじに きたら いいですか？",
+        choicesHtml: ["10じ 15ふん", "10じ 30ふん", "10じ 45ふん", "11じ"],
+        plainChoices: ["10じ 15ふん", "10じ 30ふん", "10じ 45ふん", "11じ"], answerIndex: 0,
+        viExplain: "Họp lúc 10:30, đến trước 15 phút là 10:15 ('10じ15ふん'). Đáp án là 10じ 15ふん."
+      },
+      {
+        id: "L27", type: "listening", tag: "N4きく・りゆう・つかれる", audioFile: "audio/L27.mp3",
+        speechText: "きょうは どうして つかれたのですか。たくさん あるいたからです。ぐっすり ねむれそう。",
+        scriptHtml: "きょうはどうしてつかれたのですか。たくさんあるいたからです。ぐっすりねむれそう。",
+        questionHtml: "どうして つかれたのですか？",
+        choicesHtml: ["たくさん あるいたから", "べんきょうしたから", "うんどうしたから", "いそがしかったから"],
+        plainChoices: ["たくさん あるいたから", "べんきょうしたから", "うんどうしたから", "いそがしかったから"], answerIndex: 0,
+        viExplain: "Mệt vì đi bộ nhiều ('たくさんあるいたから'). Đáp án là たくさん あるいたから."
+      },
+      {
+        id: "L28", type: "listening", tag: "N4きく・きょうみ・りょうり", audioFile: "audio/L28.mp3",
+        speechText: "にほんりょうりで なにが すきですか。すしが いちばん すきです。てんぷらも すきです。",
+        scriptHtml: "<ruby>日本料理<rt>にほんりょうり</rt></ruby>でなにがすきですか。すしがいちばんすきです。てんぷらもすきです。",
+        questionHtml: "いちばん すきな りょうりは なんですか？",
+        choicesHtml: ["すし", "てんぷら", "ラーメン", "カレー"],
+        plainChoices: ["すし", "てんぷら", "ラーメン", "カレー"], answerIndex: 0,
+        viExplain: "Thích sushi nhất ('すしがいちばんすき'). Đáp án là すし."
+      },
+
+      // ===== 漢字 (K01 - K38) =====
+      {
+        id: "K01", type: "kanji", tag: "N4かんじ・よみかた",
         kanjiHtml: "<ruby>運転<rt>うんてん</rt></ruby>",
         questionHtml: "「<ruby>運転<rt>うんてん</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
         choicesHtml: ["うんてん", "うんどう", "うんぱん", "うんこう"],
-        plainChoices: ["うんてん", "うんどう", "うんぱん", "うんこう"],
-        answerIndex: 0,
-        viExplain: "運転 (vận chuyển/lái xe) đọc là うんてん, nghĩa là 'lái xe, vận hành'. Dễ nhầm với 運動 (vận động: うんどう)."
+        plainChoices: ["うんてん", "うんどう", "うんぱん", "うんこう"], answerIndex: 0,
+        viExplain: "運転 (vận chuyển/lái xe) đọc là うんてん, nghĩa là 'lái xe, vận hành'."
       },
       {
-        id: "K02",
-        type: "kanji",
-        tag: "N4かんじ・にたかたちのくべつ",
+        id: "K02", type: "kanji", tag: "N4かんじ・にたかたちのくべつ",
         kanjiHtml: "れんしゅう",
         questionHtml: "「れんしゅう」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
         choicesHtml: ["<ruby>練集<rt>れんしゅう</rt></ruby>", "<ruby>練習<rt>れんしゅう</rt></ruby>", "<ruby>連修<rt>れんしゅう</rt></ruby>", "<ruby>連集<rt>れんしゅう</rt></ruby>"],
-        plainChoices: ["練集", "練習", "連修", "連集"],
-        answerIndex: 1,
-        viExplain: "練習 nghĩa là 'luyện tập'. Nhớ chữ 習 (tập), không nhầm sang 集 (tập hợp) hay 修 (tu)."
+        plainChoices: ["練集", "練習", "連修", "連集"], answerIndex: 1,
+        viExplain: "練習 nghĩa là 'luyện tập'. Nhớ chữ 習 (tập)."
       },
       {
-        id: "K03",
-        type: "kanji",
-        tag: "N4かんじ・よみかた",
+        id: "K03", type: "kanji", tag: "N4かんじ・よみかた",
         kanjiHtml: "<ruby>説明<rt>せつめい</rt></ruby>",
         questionHtml: "「<ruby>説明<rt>せつめい</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
         choicesHtml: ["せつめい", "せつび", "せつぞく", "せつやく"],
-        plainChoices: ["せつめい", "せつび", "せつぞく", "せつやく"],
-        answerIndex: 0,
-        viExplain: "説明 (thuyết minh) đọc là せつめい, nghĩa là 'giải thích, thuyết minh'."
+        plainChoices: ["せつめい", "せつび", "せつぞく", "せつやく"], answerIndex: 0,
+        viExplain: "説明 (thuyết minh) đọc là せつめい, nghĩa là 'giải thích'."
       },
       {
-        id: "K04",
-        type: "kanji",
-        tag: "N4かんじ・せいかつ",
+        id: "K04", type: "kanji", tag: "N4かんじ・せいかつ",
         kanjiHtml: "じゅんび",
         questionHtml: "「じゅんび」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
         choicesHtml: ["<ruby>準費<rt>じゅんび</rt></ruby>", "<ruby>準備<rt>じゅんび</rt></ruby>", "<ruby>順備<rt>じゅんび</rt></ruby>", "<ruby>準美<rt>じゅんび</rt></ruby>"],
-        plainChoices: ["準費", "準備", "順備", "準美"],
-        answerIndex: 1,
-        viExplain: "準備 (chuẩn bị) nghĩa là 'sự chuẩn bị'. Chú ý 準 (chuẩn) + 備 (bị)."
+        plainChoices: ["準費", "準備", "順備", "準美"], answerIndex: 1,
+        viExplain: "準備 (chuẩn bị) nghĩa là 'sự chuẩn bị'."
       },
       {
-        id: "K05",
-        type: "kanji",
-        tag: "N4かんじ・よみかた",
+        id: "K05", type: "kanji", tag: "N4かんじ・よみかた",
         kanjiHtml: "<ruby>親切<rt>しんせつ</rt></ruby>",
         questionHtml: "「<ruby>親切<rt>しんせつ</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
         choicesHtml: ["しんせつ", "しんぱい", "しんじつ", "しんこう"],
-        plainChoices: ["しんせつ", "しんぱい", "しんじつ", "しんこう"],
-        answerIndex: 0,
-        viExplain: "親切 (thân thiết) đọc là しんせつ, nghĩa là 'tốt bụng, thân thiện, nhiệt tình'."
+        plainChoices: ["しんせつ", "しんぱい", "しんじつ", "しんこう"], answerIndex: 0,
+        viExplain: "親切 (thân thiết) đọc là しんせつ, nghĩa là 'tốt bụng, thân thiện'."
       },
       {
-        id: "K06",
-        type: "kanji",
-        tag: "N4かんじ・せいかつ",
+        id: "K06", type: "kanji", tag: "N4かんじ・せいかつ",
         kanjiHtml: "とくべつ",
         questionHtml: "「とくべつ」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
         choicesHtml: ["<ruby>特列<rt>とくべつ</rt></ruby>", "<ruby>特別<rt>とくべつ</rt></ruby>", "<ruby>特部<rt>とくべつ</rt></ruby>", "<ruby>得別<rt>とくべつ</rt></ruby>"],
-        plainChoices: ["特列", "特別", "特部", "得別"],
-        answerIndex: 1,
-        viExplain: "特別 (đặc biệt) nghĩa là 'đặc biệt'. Chú ý 特 (đặc) + 別 (biệt)."
+        plainChoices: ["特列", "特別", "特部", "得別"], answerIndex: 1,
+        viExplain: "特別 (đặc biệt) nghĩa là 'đặc biệt'."
+      },
+      {
+        id: "K07", type: "kanji", tag: "N4かんじ・よみかた",
+        kanjiHtml: "<ruby>案内<rt>あんない</rt></ruby>",
+        questionHtml: "「<ruby>案内<rt>あんない</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["あんない", "あんしん", "あんぜん", "あんてい"],
+        plainChoices: ["あんない", "あんしん", "あんぜん", "あんてい"], answerIndex: 0,
+        viExplain: "案内 (án nội) đọc là あんない, nghĩa là 'hướng dẫn, dẫn đường'."
+      },
+      {
+        id: "K08", type: "kanji", tag: "N4かんじ・せいかつ",
+        kanjiHtml: "つごう",
+        questionHtml: "「つごう」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>都号<rt>つごう</rt></ruby>", "<ruby>都合<rt>つごう</rt></ruby>", "<ruby>通合<rt>つごう</rt></ruby>", "<ruby>津合<rt>つごう</rt></ruby>"],
+        plainChoices: ["都号", "都合", "通合", "津合"], answerIndex: 1,
+        viExplain: "都合 (đô hợp) nghĩa là 'sự sắp xếp, thuận tiện/bất tiện'."
+      },
+      {
+        id: "K09", type: "kanji", tag: "N4かんじ・よみかた",
+        kanjiHtml: "<ruby>急ぐ<rt>いそぐ</rt></ruby>",
+        questionHtml: "「<ruby>急ぐ<rt>いそぐ</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["いそぐ", "およぐ", "さわぐ", "つづく"],
+        plainChoices: ["いそぐ", "およぐ", "さわぐ", "つづく"], answerIndex: 0,
+        viExplain: "急ぐ đọc là いそぐ, nghĩa là 'vội vàng, gấp'."
+      },
+      {
+        id: "K10", type: "kanji", tag: "N4かんじ・せいかつ",
+        kanjiHtml: "ひつよう",
+        questionHtml: "「ひつよう」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>必用<rt>ひつよう</rt></ruby>", "<ruby>必要<rt>ひつよう</rt></ruby>", "<ruby>比要<rt>ひつよう</rt></ruby>", "<ruby>備要<rt>ひつよう</rt></ruby>"],
+        plainChoices: ["必用", "必要", "比要", "備要"], answerIndex: 1,
+        viExplain: "必要 (tất yếu) nghĩa là 'cần thiết'."
+      },
+      {
+        id: "K11", type: "kanji", tag: "N4かんじ・よみかた",
+        kanjiHtml: "<ruby>相談<rt>そうだん</rt></ruby>",
+        questionHtml: "「<ruby>相談<rt>そうだん</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["そうだん", "そうぞう", "そうじ", "そうさ"],
+        plainChoices: ["そうだん", "そうぞう", "そうじ", "そうさ"], answerIndex: 0,
+        viExplain: "相談 (tương đàm) đọc là そうだん, nghĩa là 'bàn bạc, trao đổi, tư vấn'."
+      },
+      {
+        id: "K12", type: "kanji", tag: "N4かんじ・せいかつ",
+        kanjiHtml: "よてい",
+        questionHtml: "「よてい」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>予低<rt>よてい</rt></ruby>", "<ruby>予定<rt>よてい</rt></ruby>", "<ruby>余定<rt>よてい</rt></ruby>", "<ruby>預定<rt>よてい</rt></ruby>"],
+        plainChoices: ["予低", "予定", "余定", "預定"], answerIndex: 1,
+        viExplain: "予定 (dự định) nghĩa là 'kế hoạch, dự định'."
+      },
+      {
+        id: "K13", type: "kanji", tag: "N4かんじ・よみかた",
+        kanjiHtml: "<ruby>約束<rt>やくそく</rt></ruby>",
+        questionHtml: "「<ruby>約束<rt>やくそく</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["やくそく", "やくわり", "やくしょ", "やくざい"],
+        plainChoices: ["やくそく", "やくわり", "やくしょ", "やくざい"], answerIndex: 0,
+        viExplain: "約束 (ước thúc) đọc là やくそく, nghĩa là 'lời hứa, cuộc hẹn'."
+      },
+      {
+        id: "K14", type: "kanji", tag: "N4かんじ・せいかつ",
+        kanjiHtml: "ちゅうい",
+        questionHtml: "「ちゅうい」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>注位<rt>ちゅうい</rt></ruby>", "<ruby>注意<rt>ちゅうい</rt></ruby>", "<ruby>中意<rt>ちゅうい</rt></ruby>", "<ruby>中位<rt>ちゅうい</rt></ruby>"],
+        plainChoices: ["注位", "注意", "中意", "中位"], answerIndex: 1,
+        viExplain: "注意 (chú ý) nghĩa là 'chú ý, cẩn thận'."
+      },
+      {
+        id: "K15", type: "kanji", tag: "N4かんじ・よみかた",
+        kanjiHtml: "<ruby>届ける<rt>とどける</rt></ruby>",
+        questionHtml: "「<ruby>届ける<rt>とどける</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["とどける", "はこぶ", "おくる", "あつめる"],
+        plainChoices: ["とどける", "はこぶ", "おくる", "あつめる"], answerIndex: 0,
+        viExplain: "届ける đọc là とどける, nghĩa là 'giao tới, nộp, báo cáo'."
+      },
+      {
+        id: "K16", type: "kanji", tag: "N4かんじ・せいかつ",
+        kanjiHtml: "しょうかい",
+        questionHtml: "「しょうかい」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>商介<rt>しょうかい</rt></ruby>", "<ruby>紹介<rt>しょうかい</rt></ruby>", "<ruby>将介<rt>しょうかい</rt></ruby>", "<ruby>小介<rt>しょうかい</rt></ruby>"],
+        plainChoices: ["商介", "紹介", "将介", "小介"], answerIndex: 1,
+        viExplain: "紹介 (giới thiệu) nghĩa là 'giới thiệu'."
+      },
+      {
+        id: "K17", type: "kanji", tag: "N4かんじ・よみかた",
+        kanjiHtml: "<ruby>調べる<rt>しらべる</rt></ruby>",
+        questionHtml: "「<ruby>調べる<rt>しらべる</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["しらべる", "くらべる", "ならべる", "えらぶ"],
+        plainChoices: ["しらべる", "くらべる", "ならべる", "えらぶ"], answerIndex: 0,
+        viExplain: "調べる đọc là しらべる, nghĩa là 'tra cứu, điều tra, kiểm tra'."
+      },
+      {
+        id: "K18", type: "kanji", tag: "N4かんじ・せいかつ",
+        kanjiHtml: "りょうり",
+        questionHtml: "「りょうり」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>料利<rt>りょうり</rt></ruby>", "<ruby>料理<rt>りょうり</rt></ruby>", "<ruby>量理<rt>りょうり</rt></ruby>", "<ruby>良理<rt>りょうり</rt></ruby>"],
+        plainChoices: ["料利", "料理", "量理", "良理"], answerIndex: 1,
+        viExplain: "料理 (liệu lý) nghĩa là 'món ăn, nấu ăn'."
+      },
+      {
+        id: "K19", type: "kanji", tag: "N4かんじ・よみかた",
+        kanjiHtml: "<ruby>選ぶ<rt>えらぶ</rt></ruby>",
+        questionHtml: "「<ruby>選ぶ<rt>えらぶ</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["えらぶ", "はこぶ", "あそぶ", "ならぶ"],
+        plainChoices: ["えらぶ", "はこぶ", "あそぶ", "ならぶ"], answerIndex: 0,
+        viExplain: "選ぶ đọc là えらぶ, nghĩa là 'chọn, lựa chọn'."
+      },
+      {
+        id: "K20", type: "kanji", tag: "N4かんじ・せいかつ",
+        kanjiHtml: "あんしん",
+        questionHtml: "「あんしん」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>安芯<rt>あんしん</rt></ruby>", "<ruby>安心<rt>あんしん</rt></ruby>", "<ruby>案心<rt>あんしん</rt></ruby>", "<ruby>暗心<rt>あんしん</rt></ruby>"],
+        plainChoices: ["安芯", "安心", "案心", "暗心"], answerIndex: 1,
+        viExplain: "安心 (an tâm) nghĩa là 'yên tâm, an tâm'."
+      },
+      {
+        id: "K21", type: "kanji", tag: "N4かんじ・よみかた",
+        kanjiHtml: "<ruby>増える<rt>ふえる</rt></ruby>",
+        questionHtml: "「<ruby>増える<rt>ふえる</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["ふえる", "へる", "かえる", "こえる"],
+        plainChoices: ["ふえる", "へる", "かえる", "こえる"], answerIndex: 0,
+        viExplain: "増える đọc là ふえる, nghĩa là 'tăng lên'."
+      },
+      {
+        id: "K22", type: "kanji", tag: "N4かんじ・せいかつ",
+        kanjiHtml: "へる",
+        questionHtml: "「へる」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>減る<rt>へる</rt></ruby>", "<ruby>増る<rt>へる</rt></ruby>", "<ruby>変る<rt>へる</rt></ruby>", "<ruby>終る<rt>へる</rt></ruby>"],
+        plainChoices: ["減る", "増る", "変る", "終る"], answerIndex: 0,
+        viExplain: "減る (giảm) đọc là へる, nghĩa là 'giảm xuống'."
+      },
+      {
+        id: "K23", type: "kanji", tag: "N4かんじ・よみかた",
+        kanjiHtml: "<ruby>変わる<rt>かわる</rt></ruby>",
+        questionHtml: "「<ruby>変わる<rt>かわる</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["かわる", "まわる", "さわぐ", "つたわる"],
+        plainChoices: ["かわる", "まわる", "さわぐ", "つたわる"], answerIndex: 0,
+        viExplain: "変わる đọc là かわる, nghĩa là 'thay đổi'."
+      },
+      {
+        id: "K24", type: "kanji", tag: "N4かんじ・せいかつ",
+        kanjiHtml: "つたえる",
+        questionHtml: "「つたえる」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>伝わる<rt>つたえる</rt></ruby>", "<ruby>伝える<rt>つたえる</rt></ruby>", "<ruby>返える<rt>つたえる</rt></ruby>", "<ruby>迎える<rt>つたえる</rt></ruby>"],
+        plainChoices: ["伝わる", "伝える", "返える", "迎える"], answerIndex: 1,
+        viExplain: "伝える nghĩa là 'truyền đạt, nhắn lại'."
+      },
+      {
+        id: "K25", type: "kanji", tag: "N4かんじ・よみかた",
+        kanjiHtml: "<ruby>迎える<rt>むかえる</rt></ruby>",
+        questionHtml: "「<ruby>迎える<rt>むかえる</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["むかえる", "むすぶ", "むかう", "むくれる"],
+        plainChoices: ["むかえる", "むすぶ", "むかう", "むくれる"], answerIndex: 0,
+        viExplain: "迎える đọc là むかえる, nghĩa là 'đón, chào đón'."
+      },
+      {
+        id: "K26", type: "kanji", tag: "N4かんじ・せいかつ",
+        kanjiHtml: "まにあう",
+        questionHtml: "「まにあう」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>間合う<rt>まにあう</rt></ruby>", "<ruby>間に合う<rt>まにあう</rt></ruby>", "<ruby>真合う<rt>まにあう</rt></ruby>", "<ruby>前合う<rt>まにあう</rt></ruby>"],
+        plainChoices: ["間合う", "間に合う", "真合う", "前合う"], answerIndex: 1,
+        viExplain: "間に合う nghĩa là 'kịp giờ'."
+      },
+      {
+        id: "K27", type: "kanji", tag: "N4かんじ・よみかた",
+        kanjiHtml: "<ruby>続ける<rt>つづける</rt></ruby>",
+        questionHtml: "「<ruby>続ける<rt>つづける</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["つづける", "かたづける", "みつける", "うける"],
+        plainChoices: ["つづける", "かたづける", "みつける", "うける"], answerIndex: 0,
+        viExplain: "続ける đọc là つづける, nghĩa là 'tiếp tục'."
+      },
+      {
+        id: "K28", type: "kanji", tag: "N4かんじ・せいかつ",
+        kanjiHtml: "かたづける",
+        questionHtml: "「かたづける」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>片付ける<rt>かたづける</rt></ruby>", "<ruby>方付ける<rt>かたづける</rt></ruby>", "<ruby>形付ける<rt>かたづける</rt></ruby>", "<ruby>辺付ける<rt>かたづける</rt></ruby>"],
+        plainChoices: ["片付ける", "方付ける", "形付ける", "辺付ける"], answerIndex: 0,
+        viExplain: "片付ける nghĩa là 'dọn dẹp, sắp xếp'."
+      },
+      {
+        id: "K29", type: "kanji", tag: "N4かんじ・よみかた",
+        kanjiHtml: "<ruby>見つける<rt>みつける</rt></ruby>",
+        questionHtml: "「<ruby>見つける<rt>みつける</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["みつける", "みおくる", "みまもる", "みあわせる"],
+        plainChoices: ["みつける", "みおくる", "みまもる", "みあわせる"], answerIndex: 0,
+        viExplain: "見つける đọc là みつける, nghĩa là 'tìm thấy, phát hiện'."
+      },
+      {
+        id: "K30", type: "kanji", tag: "N4かんじ・せいかつ",
+        kanjiHtml: "みおくる",
+        questionHtml: "「みおくる」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>見送る<rt>みおくる</rt></ruby>", "<ruby>見返す<rt>みおくる</rt></ruby>", "<ruby>見込む<rt>みおくる</rt></ruby>", "<ruby>見出す<rt>みおくる</rt></ruby>"],
+        plainChoices: ["見送る", "見返す", "見込む", "見出す"], answerIndex: 0,
+        viExplain: "見送る nghĩa là 'tiễn (ai đó)'."
+      },
+      {
+        id: "K31", type: "kanji", tag: "N4かんじ・よみかた",
+        kanjiHtml: "<ruby>払う<rt>はらう</rt></ruby>",
+        questionHtml: "「<ruby>払う<rt>はらう</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["はらう", "ひろげる", "ひろう", "ひく"],
+        plainChoices: ["はらう", "ひろげる", "ひろう", "ひく"], answerIndex: 0,
+        viExplain: "払う đọc là はらう, nghĩa là 'thanh toán, trả tiền'."
+      },
+      {
+        id: "K32", type: "kanji", tag: "N4かんじ・せいかつ",
+        kanjiHtml: "ひろう",
+        questionHtml: "「ひろう」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>拾う<rt>ひろう</rt></ruby>", "<ruby>広う<rt>ひろう</rt></ruby>", "<ruby>引う<rt>ひろう</rt></ruby>", "<ruby>払う<rt>ひろう</rt></ruby>"],
+        plainChoices: ["拾う", "広う", "引う", "払う"], answerIndex: 0,
+        viExplain: "拾う nghĩa là 'nhặt lên'."
+      },
+      {
+        id: "K33", type: "kanji", tag: "N4かんじ・よみかた",
+        kanjiHtml: "<ruby>落とす<rt>おとす</rt></ruby>",
+        questionHtml: "「<ruby>落とす<rt>おとす</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["おとす", "おこす", "おろす", "おす"],
+        plainChoices: ["おとす", "おこす", "おろす", "おす"], answerIndex: 0,
+        viExplain: "落とす đọc là おとす, nghĩa là 'làm rơi, đánh rơi'."
+      },
+      {
+        id: "K34", type: "kanji", tag: "N4かんじ・せいかつ",
+        kanjiHtml: "おこす",
+        questionHtml: "「おこす」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>起こす<rt>おこす</rt></ruby>", "<ruby>押す<rt>おこす</rt></ruby>", "<ruby>下ろす<rt>おこす</rt></ruby>", "<ruby>落ちる<rt>おこす</rt></ruby>"],
+        plainChoices: ["起こす", "押す", "下ろす", "落ちる"], answerIndex: 0,
+        viExplain: "起こす nghĩa là 'đánh thức, dựng dậy'."
+      },
+      {
+        id: "K35", type: "kanji", tag: "N4かんじ・よみかた",
+        kanjiHtml: "<ruby>閉める<rt>しめる</rt></ruby>",
+        questionHtml: "「<ruby>閉める<rt>しめる</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["しめる", "しまる", "すすめる", "つとめる"],
+        plainChoices: ["しめる", "しまる", "すすめる", "つとめる"], answerIndex: 0,
+        viExplain: "閉める đọc là しめる, nghĩa là 'đóng (cửa)'."
+      },
+      {
+        id: "K36", type: "kanji", tag: "N4かんじ・せいかつ",
+        kanjiHtml: "すすめる",
+        questionHtml: "「すすめる」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>勧める<rt>すすめる</rt></ruby>", "<ruby>閉める<rt>すすめる</rt></ruby>", "<ruby>勤める<rt>すすめる</rt></ruby>", "<ruby>進める<rt>すすめる</rt></ruby>"],
+        plainChoices: ["勧める", "閉める", "勤める", "進める"], answerIndex: 3,
+        viExplain: "進める nghĩa là 'tiến hành, đẩy mạnh'."
+      },
+      {
+        id: "K37", type: "kanji", tag: "N4かんじ・よみかた",
+        kanjiHtml: "<ruby>生きる<rt>いきる</rt></ruby>",
+        questionHtml: "「<ruby>生きる<rt>いきる</rt></ruby>」の<ruby>正<rt>ただ</rt></ruby>しいよみかたはどれですか？",
+        choicesHtml: ["いきる", "うまれる", "かわく", "ぬれる"],
+        plainChoices: ["いきる", "うまれる", "かわく", "ぬれる"], answerIndex: 0,
+        viExplain: "生きる đọc là いきる, nghĩa là 'sống'."
+      },
+      {
+        id: "K38", type: "kanji", tag: "N4かんじ・せいかつ",
+        kanjiHtml: "うまれる",
+        questionHtml: "「うまれる」のかんじとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか？",
+        choicesHtml: ["<ruby>生まれる<rt>うまれる</rt></ruby>", "<ruby>生きれる<rt>うまれる</rt></ruby>", "<ruby>乾く<rt>うまれる</rt></ruby>", "<ruby>濡れる<rt>うまれる</rt></ruby>"],
+        plainChoices: ["生まれる", "生きれる", "乾く", "濡れる"], answerIndex: 0,
+        viExplain: "生まれる nghĩa là 'sinh ra, ra đời'."
       }
     ];
 
-    const STORAGE_KEY = "do_n4_mvp_progress_v7";
+    const STORAGE_KEY = "do_n4_mvp_progress_v9";
     let state = loadState();
     let currentMode = "listening";
     let currentIndex = 0;
     let rubyOn = true;
+    let currentAudio = null;
 
     function loadState() {
       try {
@@ -307,12 +729,35 @@
       render();
     }
 
-    function speakJapanese(text, rate = 0.95) {
+    function playListening(qId, rate = 1.0) {
+      const q = QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      if (q.audioFile) {
+        const audio = new Audio(q.audioFile);
+        audio.playbackRate = rate;
+        currentAudio = audio;
+        audio.play().catch(() => {
+          speakFallback(q.speechText, rate);
+        });
+      } else {
+        speakFallback(q.speechText, rate);
+      }
+    }
+
+    function speakFallback(text, rate = 0.95) {
       if (!("speechSynthesis" in window)) {
         alert("このブラウザは おんせいよみあげに たいおうしてないみたい！");
         return;
       }
-      window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "ja-JP";
       utter.rate = rate;
@@ -367,11 +812,10 @@
       const q = pool[idx];
       let mediaHtml = "";
       if (q.type === "listening") {
-        const escaped = q.speechText.replace(/'/g, "\\'");
         mediaHtml = `
           <div class="audio-row">
-            <button class="audio-btn" onclick="speakJapanese('${escaped}', 0.95)">🔊 おんせいをきく</button>
-            <button class="slow-btn" onclick="speakJapanese('${escaped}', 0.72)">🐢 ゆっくり</button>
+            <button class="audio-btn" onclick="playListening('${q.id}', 1.0)">🔊 おんせいをきく</button>
+            <button class="slow-btn" onclick="playListening('${q.id}', 0.75)">🐢 ゆっくり</button>
           </div>
           <button class="script-toggle" onclick="toggleScript()">ことばを みる／かくす</button>
           <div id="script-box" class="script-text">${q.scriptHtml}</div>
